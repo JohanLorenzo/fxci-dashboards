@@ -10,12 +10,13 @@ const PERF_BACKFILL_WAITS = {
   ring: "#bw-ring",
   stubs: {"https://firefox-ci-tc.services.mozilla.com/": {dates: []}},
   hover: [
-    {name: "requests", chart: 7},
-    {name: "candles", chart: 8}
+    {name: "kpi", chart: 7},
+    {name: "requests", chart: 8},
+    {name: "candles", chart: 9}
   ],
-  pin: {chart: 7},
-  legend: {block: 1, entry: 1},
-  zoom: {chart: 7, from: 0.1, to: 0.35}
+  pin: {chart: 8},
+  legend: {block: 2, entry: 1},
+  zoom: {chart: 8, from: 0.1, to: 0.35}
 };
 
 export const SCENARIOS = [

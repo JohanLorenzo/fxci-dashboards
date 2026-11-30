@@ -169,10 +169,66 @@ function queue() {
   return rows;
 }
 
+const KPI_MISSED_SETS = [
+  ["KPI-1", "KPI-4"],
+  ["KPI-1"],
+  ["KPI-1"],
+  ["KPI-4"],
+  ["KPI-2"],
+  ["KPI-2", "KPI-3"],
+  ["KPI-2", "KPI-3"],
+  ["KPI-2", "KPI-3", "KPI-5"],
+  ["KPI-3"],
+  ["KPI-1", "KPI-2", "KPI-3"]
+];
+const KPI_SEVERITIES = ["critical", "subcritical", "major", "moderate", "minor"];
+const KPI_STATUSES = ["investigating", "improvement", "reassigned", "invalid", "backout", "untriaged"];
+const KPI_SUITES = ["speedometer3", "imgur,speedometer3", "tp6-amazon", null];
+const KPI_PLATFORMS = [
+  "linux2404-64-shippable",
+  "linux2404-64-shippable",
+  "windows11-64-24h2-shippable",
+  "macosx1500-aarch64-shippable",
+  "macosx1470-64-shippable",
+  "android-hw-a55-14-0-aarch64-shippable",
+  "windows11-64-24h2-hw-ref-shippable",
+  "linux2404-64-shippable,macosx1500-aarch64-shippable",
+  "linux2404-64-shippable,macosx1470-64-shippable,windows11-64-24h2-shippable",
+  "win64-nightlyasrelease",
+  null
+];
+const roundTo = (value, places) => Math.round(value * 10 ** places) / 10 ** places;
+
+function kpiMisses() {
+  const rand = random(4);
+  const firstS = FIRST_S - 20 * DAY;
+  const rows = Array.from({length: 600}, () => {
+    const created = firstS + Math.floor(rand() * (LAST_S - firstS));
+    const owed = rand() < 0.08;
+    return {
+      created: new Date(created * 1000).toISOString().slice(0, 19),
+      created_s: created,
+      framework: "browsertime",
+      severity: pick(rand, KPI_SEVERITIES),
+      missed: pick(rand, KPI_MISSED_SETS).join(", "),
+      alert_to_triage_biz: roundTo(0.1 + rand() * 8, 2),
+      alert_to_bug_biz: roundTo(1 + rand() * (owed ? 20 : 12), 2),
+      bug_number: owed || rand() < 0.3 ? null : between(rand, 2080000, 2100000),
+      status: pick(rand, KPI_STATUSES),
+      assignee: pick(rand, PEOPLE),
+      suites: pick(rand, KPI_SUITES),
+      platform_full: pick(rand, KPI_PLATFORMS),
+      owed: owed ? 1 : 0
+    };
+  });
+  return rows.sort((a, b) => b.created_s - a.created_s).map((row, index) => ({alert: 54000 + rows.length - index, ...row}));
+}
+
 export const TABLES = {
   "backfill-requests": requests,
   "backfill-load": poolLoad,
-  "backfill-queue": queue
+  "backfill-queue": queue,
+  "perf-kpi-misses": kpiMisses
 };
 
 export function makeFixtures(dir) {

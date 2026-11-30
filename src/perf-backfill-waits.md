@@ -31,6 +31,23 @@ const requestRows = (await FileAttachment("data/backfill-requests.parquet").parq
     blocked: r.blocked_tests ? blockedPerfTasks(r) : null,
     chain: r.last_test_id ? endToEndChain(r) : null
   }));
+const kpiRows = (await FileAttachment("data/perf-kpi-misses.parquet").parquet())
+  .toArray()
+  .map((r) => ({
+    alert: r.alert,
+    time: new Date(r.created_s * 1000),
+    framework: r.framework,
+    severity: r.severity,
+    missed: new Set(r.missed.split(", ")),
+    triageDays: r.alert_to_triage_biz,
+    bugDays: r.alert_to_bug_biz,
+    bug: r.bug_number,
+    status: r.status,
+    assignee: r.assignee,
+    suites: r.suites,
+    platforms: new Set((r.platform_full ?? "").split(",").filter(Boolean).map(platformName)),
+    owed: Boolean(r.owed)
+  }));
 ```
 
 ```js
@@ -46,6 +63,12 @@ import {countOf, metricsRow} from "./_metrics.js";
 ```
 
 ```js
+// A platform of an alert summary without what its build is: Perfherder names the
+// same machines `macosx1500-aarch64-shippable` or `...-nightlyasrelease`.
+function platformName(platform) {
+  return platform.replace(/(-(shippable|nightlyasrelease|qr))+$/, "");
+}
+
 // A person's login on Treeherder, or the client of a bot such as the perf sheriffs'.
 function requesterName(clientId) {
   const person = clientId?.match(/^mozilla-auth0\/[^|]+\|[^|]+\|([^/]+)\//);
@@ -114,6 +137,15 @@ const POOL_QUEUES = {
   "Windows hw-ref": "releng-hardware/win11-64-24h2-hw-ref"
 };
 const POOLS = Object.keys(POOL_QUEUES);
+// The platform of Perfherder's alerts that each pool runs.
+const POOL_PLATFORMS = {
+  "Linux talos": "linux2404-64",
+  "Windows 11 hw": "windows11-64-24h2",
+  "mac M4": "macosx1500-aarch64",
+  "mac 14.70": "macosx1470-64",
+  "Android A55": "android-hw-a55-14-0-aarch64",
+  "Windows hw-ref": "windows11-64-24h2-hw-ref"
+};
 const BUCKET_SECONDS = [900, 1800, 3600, 7200, 10800, 21600, 43200, 86400];
 const EXCEPTION_COLOR = "#d99a00";
 const BUG_KEY = "bug";
@@ -123,6 +155,7 @@ const {top: MARGIN_TOP, bottom: MARGIN_BOTTOM, left: MARGIN_LEFT, right: MARGIN_
 const HIT_RADIUS = 8;
 const TC_URL = "https://firefox-ci-tc.services.mozilla.com";
 const TREEHERDER_URL = "https://treeherder.mozilla.org";
+const BUGZILLA_URL = "https://bugzilla.mozilla.org";
 const WORKERS_URL = "https://tests.firefox.dev/workers.html";
 
 // The days the data covers, and the range the charts show, as [first moment, end
@@ -136,6 +169,23 @@ const bugRule = (domain, hidden) => eventRule(domain, hidden, {key: BUG_KEY, dat
 const inDomain = (domain, ms) => ms >= domain[0] && ms < domain[1];
 const requestsByPool = d3.group(requestRows, (r) => r.pool);
 const METRICS_TITLE = {chartKey: "chart-metrics", title: "Top line metrics"};
+const KPI_TITLE = {chartKey: "chart-kpi", title: "Perf sheriffing KPI misses"};
+const KPI_HEIGHT = 220;
+const KPI_DOT_RADIUS = 4;
+// The ceiling of KPI-3, the mean business days from a valid regression's alert to its bug.
+const KPI3_CEILING = 4;
+// The KPIs about triage are blue and the ones about a bug filed are orange and pink,
+// the strictest of each darkest. Their definitions are those of STMO query 125888.
+const KPIS = [
+  {key: "kpi-1", id: "KPI-1", measure: "triage", title: "KPI-1, triaged by its deadline", color: "#86b4ea"},
+  {key: "kpi-4", id: "KPI-4", measure: "triage", title: "KPI-4, critical or subcritical triaged by its deadline", color: "#1f55a8"},
+  {key: "kpi-2", id: "KPI-2", measure: "bug", title: "KPI-2, bug filed by its deadline", color: "#f0b45a"},
+  {key: "kpi-3", id: "KPI-3", measure: "bug", title: "KPI-3, valid regression bugged in over 4 business days", color: "#c2476f"},
+  {key: "kpi-5", id: "KPI-5", measure: "bug", title: "KPI-5, critical or subcritical bug filed by its deadline", color: "#b5651d"}
+];
+const KPI_BY_ID = new Map(KPIS.map((kpi) => [kpi.id, kpi]));
+const KPI_STRICTNESS = ["KPI-5", "KPI-4", "KPI-3", "KPI-2", "KPI-1"];
+const KPI_MEASURES = {triage: "triageDays", bug: "bugDays"};
 const REQUESTS_TITLE = {chartKey: "chart-requests", title: "Backfill requests"};
 const REQUESTS_HEIGHT = 260;
 const E2E_TITLE = {chartKey: "chart-endtoend", title: "From backfill request to its last perf task"};
@@ -592,7 +642,84 @@ const requestsLegend = (requests) => {
   return [{title: "Profile generations", entries}, EVENT_LEGEND];
 };
 
-const CHARTS = [METRICS_TITLE, REQUESTS_TITLE, E2E_TITLE, QUEUES_TITLE];
+// A summary that missed KPIs gives one dot for the triage ones and one for the bug
+// ones, each in the colour of the strictest of its KPIs the legend still shows.
+function kpiPoints(rows, hidden) {
+  return rows.flatMap((row) =>
+    Object.keys(KPI_MEASURES).flatMap((measure) => {
+      const days = row[KPI_MEASURES[measure]];
+      const shown = KPI_STRICTNESS.filter((id) => row.missed.has(id) && KPI_BY_ID.get(id).measure === measure && !hidden.has(KPI_BY_ID.get(id).key));
+      return shown.length && days != null ? [{row, measure, kpi: shown[0], days}] : [];
+    })
+  );
+}
+
+const formatDays = (days) => `${d3.format(".1f")(days)} business days`;
+
+function kpiTooltipContent({row, measure, days}) {
+  const missed = KPIS.filter(({id}) => row.missed.has(id)).map(({id}) => id);
+  const lines = [row.severity, row.status, row.assignee, row.suites].filter(Boolean);
+  return htl.html`<span><b><a href="${TREEHERDER_URL}/perfherder/alerts?id=${row.alert}" target="_blank" rel="noopener">Alert summary ${row.alert}</a></b></span>
+    <span>created ${formatTime(row.time)}</span>
+    <span>${row.framework}, missed ${missed.join(", ")}</span>
+    ${row.platforms.size ? htl.html`<span>on ${[...row.platforms].join(", ")}</span>` : ""}
+    <div class="bw-tt-sep"></div>
+    <span><b>${formatDays(days)}</b> from the alert to ${measure === "triage" ? "its triage" : "its bug"}</span>
+    ${row.owed ? htl.html`<span>Something is still owed, so a timing runs to the present</span>` : ""}
+    ${row.bug ? htl.html`<a href="${BUGZILLA_URL}/show_bug.cgi?id=${row.bug}" target="_blank" rel="noopener">→ Bug ${row.bug}</a>` : ""}
+    <span class="bw-tt-pool">${lines.join(", ")}</span>`;
+}
+
+function showKpi(event, hit, chartRect) {
+  if (!tooltip.open(event, `${hit.point.row.alert}:${hit.point.measure}`, kpiTooltipContent(hit.point))) return;
+  tooltip.showRing(chartRect, hit, 12);
+}
+
+// The summaries that missed a KPI, at the time of their alert: filled dots for the
+// days until their bug, hollow ones for the days until their triage. The days scale
+// comes from every summary of the range, so that hiding a KPI does not rescale it.
+function kpiChart({rows, width, hidden, domain}) {
+  const maxDays = Math.max(KPI3_CEILING, d3.max(kpiPoints(rows, {has: () => false}), (point) => point.days));
+  const points = kpiPoints(rows, hidden);
+  const plot = Plot.plot({
+    width,
+    height: KPI_HEIGHT,
+    marginTop: MARGIN_TOP,
+    marginBottom: MARGIN_BOTTOM,
+    marginLeft: MARGIN_LEFT,
+    marginRight: MARGIN_RIGHT,
+    x: dateAxis(domain, width),
+    y: {type: "sqrt", domain: [0, maxDays * 1.05], grid: true, label: "business days"},
+    color: {domain: KPIS.map(({id}) => id), range: KPIS.map(({color}) => color)},
+    marks: [
+      Plot.ruleY([0], {strokeOpacity: 0.3}),
+      bugRule(domain, hidden),
+      Plot.ruleY([KPI3_CEILING], {stroke: "currentColor", strokeOpacity: 0.5, strokeDasharray: "4 3"}),
+      Plot.text(["KPI-3 ceiling, 4 business days"], {x: domain[1], y: KPI3_CEILING, dy: -6, textAnchor: "end", fillOpacity: 0.6}),
+      Plot.dot(points.filter((point) => point.measure === "bug"), {x: (point) => point.row.time, y: "days", r: KPI_DOT_RADIUS, fill: "kpi", fillOpacity: 0.7, stroke: "currentColor", strokeOpacity: 0.25}),
+      Plot.dot(points.filter((point) => point.measure === "triage"), {x: (point) => point.row.time, y: "days", r: KPI_DOT_RADIUS, fill: "none", stroke: "kpi", strokeWidth: 1.6})
+    ]
+  });
+  const x = plot.scale("x");
+  const y = plot.scale("y");
+  const hits = points.map((point) => ({point, x: x.apply(point.row.time), y: y.apply(point.days), radius: KPI_DOT_RADIUS}));
+  attachPlotHover(tooltip, plot, (px, py) => nearestDot(hits, px, py, HIT_RADIUS), showKpi);
+  return plot;
+}
+
+// The summaries the chart shows are those with an alert on the pool's platform, from
+// every sheriffed framework, so one on several platforms is in each of their charts.
+function kpiKey(rows, pool, unplaced) {
+  return htl.html`<div class="bw-requests-key"><span>${countOf(rows.length, "alert summary", "alert summaries")} on ${POOL_PLATFORMS[pool]} missed a KPI, whoever requested the backfills. ${countOf(unplaced, "more summary", "more summaries")} in these days are on none of the platforms of the pools, or have none. Filled dots are the days to a bug, hollow ones the days to a triage.</span></div>`;
+}
+
+const KPI_LEGEND = [
+  {title: "Days to triage", entries: KPIS.filter(({measure}) => measure === "triage").map(({key, title, color}) => ({key, title, marker: () => LEGEND_MARKERS.ring(color)}))},
+  {title: "Days to bug", entries: KPIS.filter(({measure}) => measure === "bug").map(({key, title, color}) => ({key, title, marker: () => LEGEND_MARKERS.dot(color)}))},
+  EVENT_LEGEND
+];
+
+const CHARTS = [METRICS_TITLE, KPI_TITLE, REQUESTS_TITLE, E2E_TITLE, QUEUES_TITLE];
 
 const endToEndHours = (requests, share) => d3.quantile(requests.filter((request) => request.chain).map((request) => request.chain.total / 3600), share);
 const sumOf = (key) => (requests) => (requests.length ? d3.sum(requests, (request) => request[key]) : undefined);
@@ -643,6 +770,17 @@ function platformSection(pool, width, hidden, selectedRequester, domain) {
     "chart-metrics": {
       legend: () => null,
       draw: () => noRequests() ?? metricsRow({items: shown, metrics: METRICS, domain, width, tooltip, noun: "backfill request", eventRules: (days) => [bugRule(days, new Set())]})
+    },
+    "chart-kpi": {
+      legend: () => KPI_LEGEND,
+      draw: (hidden) => {
+        const inRange = kpiRows.filter((row) => inDomain(domain, +row.time));
+        const onPool = inRange.filter((row) => row.platforms.has(POOL_PLATFORMS[pool]));
+        const unplaced = inRange.filter((row) => !POOLS.some((other) => row.platforms.has(POOL_PLATFORMS[other]))).length;
+        return onPool.length
+          ? htl.html`${kpiKey(onPool, pool, unplaced)}${chartBox(kpiChart({rows: onPool, width, hidden, domain}), KPI_HEIGHT)}`
+          : htl.html`<p class="bw-note">No KPI misses on ${POOL_PLATFORMS[pool]} in this range.</p>`;
+      }
     },
     "chart-requests": {legend: () => requests && requestsLegend(requests), draw: (hidden) => requestChart(requestsKey, requestsChart, REQUESTS_HEIGHT, hidden)},
     "chart-endtoend": {legend: () => requests && E2E_LEGEND, draw: (hidden) => requestChart(endToEndKey, endToEndChart, E2E_HEIGHT, hidden)},

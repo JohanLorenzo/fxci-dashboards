@@ -73,6 +73,11 @@
   queryId: 132186
   secretEnv: REDASH_API_KEY_PERF_BACKFILL_REQUESTS
 
+- name: perf-kpi-misses
+  title: "Backfill Waits: sheriffed alert summaries that missed a perf sheriffing KPI, with the definitions of query 125888"
+  queryId: 132290
+  secretEnv: REDASH_API_KEY_PERF_KPI_MISSES
+
 # The six below are `archive` queries: every run of some task queues, one row
 # per run, about a million rows each. Their loader (data/tasks/[chunk].tar.js)
 # writes one Parquet file per queue and week instead of one data/<name>.parquet.
