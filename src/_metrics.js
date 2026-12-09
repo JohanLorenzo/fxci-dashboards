@@ -11,6 +11,8 @@ const METRIC_TOP = 18;
 const METRIC_BOTTOM = 4;
 const AXES_HEIGHT = 120;
 const AXES_BOTTOM = 22;
+const POINT_REACH = 6;
+const POINT_RADIUS = 2.5;
 const METRIC_GAP = 12;
 const METRIC_MIN_WIDTH = 110;
 const STYLE_ID = "bw-metrics-styles";
@@ -65,27 +67,35 @@ function stepMarks(metric, steps, single) {
   });
 }
 
+function pointsIn(metric, items, domain) {
+  return metric.points.of(items).filter(({time}) => time >= domain[0] && time <= domain[1]);
+}
+
 function axesOf({axes, domain, tileWidth, top, format}) {
   return axes
     ? {x: dateAxis(domain, tileWidth), y: {domain: [0, top], label: null, tickFormat: format}}
     : {x: {type: "utc", domain, axis: null}, y: {domain: [0, top], axis: null}};
 }
 
-function metricTile(metric, {items, domain, tileWidth, tooltip, timeOf, noun, eventRules, cutoffs, dayLabel, titled, headline, axes, inset}) {
+function metricTile(metric, {items, domain, tileWidth, tooltip, timeOf, noun, eventRules, cutoffs, dayLabel, titled, headline, axes, inset, describePoint}) {
   const height = axes ? AXES_HEIGHT : METRIC_HEIGHT;
   const bottom = axes ? AXES_BOTTOM : METRIC_BOTTOM;
   const days = d3.utcDay.range(domain[0], domain[1]);
   const byDay = d3.group(items, (item) => +d3.utcDay.floor(timeOf(item)));
-  const perDay = days.map((day) => {
-    const ofDay = byDay.get(+day) ?? [];
-    return {day, items: ofDay, values: metric.series.map((series) => series.value(ofDay))};
-  });
+  const points = metric.points ? pointsIn(metric, items, domain) : null;
+  const perDay = points
+    ? []
+    : days.map((day) => {
+        const ofDay = byDay.get(+day) ?? [];
+        return {day, items: ofDay, values: metric.series.map((series) => series.value(ofDay))};
+      });
   const steps = [...perDay, {day: domain[1], items: [], values: perDay[perDay.length - 1]?.values ?? []}];
-  const peak = d3.max(perDay, (entry) => d3.max(entry.values));
+  const peak = points ? d3.max(points, (point) => point.value) : d3.max(perDay, (entry) => d3.max(entry.values));
   const top = Math.max(peak ?? 0, 1e-9) * 1.1;
   const single = metric.series?.length === 1;
   const cutoff = metric.cutoff ? cutoffs[metric.cutoff] : null;
   const scales = axesOf({axes, domain, tileWidth, top, format: metric.format});
+  const data = points ? pointMarks(points, metric.points.color) : stepMarks(metric, steps, single);
   const plot = Plot.plot({
     width: tileWidth,
     height,
@@ -99,14 +109,22 @@ function metricTile(metric, {items, domain, tileWidth, tooltip, timeOf, noun, ev
       Plot.ruleY([0], {strokeOpacity: 0.3}),
       ...eventRules(domain),
       ...(cutoff ? cutoffMarks(domain, {...cutoff, y: top, dy: -6}) : []),
-      ...stepMarks(metric, steps, single)
+      ...data
     ]
   });
   const xScale = plot.scale("x");
+  const frameWidth = tileWidth - inset.left - inset.right;
+  const pixelOf = (time) => inset.left + ((+time - +domain[0]) / (+domain[1] - +domain[0])) * frameWidth;
   const inFrame = (px, py) => px >= 0 && px <= tileWidth && py >= METRIC_TOP && py <= height - bottom;
   const findDay = (px, py) => {
     const index = Math.floor((+xScale.invert(px) - +domain[0]) / DAY_MS);
     return inFrame(px, py) && index >= 0 && index < days.length ? {entry: perDay[index], x: px} : null;
+  };
+  const findPoint = (px, py) => {
+    const near = inFrame(px, py) ? points.filter((point) => Math.abs(pixelOf(point.time) - px) <= POINT_REACH) : [];
+    if (!near.length) return null;
+    const entry = near.reduce((best, point) => (Math.abs(pixelOf(point.time) - px) < Math.abs(pixelOf(best.time) - px) ? point : best));
+    return {entry, x: px};
   };
   const showDay = (event, {entry}) => {
     const line = (series, index) => {
@@ -121,13 +139,16 @@ function metricTile(metric, {items, domain, tileWidth, tooltip, timeOf, noun, ev
       ${metric.countless ? "" : html`<span class="bw-tt-pool">${countOf(entry.items.length, noun)}</span>`}`;
     if (tooltip.open(event, `${metric.key}:${+entry.day}`, content)) tooltip.hideRing();
   };
-  attachPlotHover(tooltip, plot, findDay, showDay);
+  const showPoint = (event, {entry}) => {
+    if (tooltip.open(event, `${metric.key}:${+entry.time}`, describePoint(entry))) tooltip.hideRing();
+  };
+  attachPlotHover(tooltip, plot, points ? findPoint : findDay, points ? showPoint : showDay);
   const totalOf = (series) => {
     const {value, format} = metric.headline ?? {value: series.value, format: metric.format};
     const total = value(items, days.length);
     return total == null ? "–" : format(total);
   };
-  const values = !headline
+  const values = !headline || points
     ? ""
     : single
       ? html`<div class="bw-metric-value">${totalOf(metric.series[0])}</div>`
@@ -139,7 +160,11 @@ function metricTile(metric, {items, domain, tileWidth, tooltip, timeOf, noun, ev
   </div>`;
 }
 
-export function metricsRow({items, metrics, domain, width, tooltip, timeOf = (item) => item.time, noun = "item", eventRules = () => [], cutoffs = {}, dayLabel = formatDay, titled = true, headline = true, axes = false, inset = {left: 0, right: 0}}) {
+function pointMarks(points, color) {
+  return [Plot.dot(points, {x: "time", y: "value", fill: color, r: POINT_RADIUS})];
+}
+
+export function metricsRow({items, metrics, domain, width, tooltip, timeOf = (item) => item.time, noun = "item", eventRules = () => [], cutoffs = {}, dayLabel = formatDay, titled = true, headline = true, axes = false, inset = {left: 0, right: 0}, describePoint}) {
   ensureStyles();
   const units = d3.sum(metrics, ({span = 1}) => span);
   const fits = (columns) => Math.floor((width - (columns - 1) * METRIC_GAP) / columns);
@@ -147,7 +172,7 @@ export function metricsRow({items, metrics, domain, width, tooltip, timeOf = (it
   const unitWidth = fits(columns);
   const widthOf = ({span = 1}) => Math.min(span, columns) * unitWidth + (Math.min(span, columns) - 1) * METRIC_GAP;
   return html`<div class="bw-metrics" style="grid-template-columns:repeat(${columns}, ${unitWidth}px)">${metrics.map((metric) => {
-    const tile = metricTile(metric, {items, domain, tileWidth: widthOf(metric), tooltip, timeOf, noun, eventRules, cutoffs, dayLabel, titled, headline, axes, inset});
+    const tile = metricTile(metric, {items, domain, tileWidth: widthOf(metric), tooltip, timeOf, noun, eventRules, cutoffs, dayLabel, titled, headline, axes, inset, describePoint});
     tile.style.gridColumn = `span ${Math.min(metric.span ?? 1, columns)}`;
     return tile;
   })}</div>`;

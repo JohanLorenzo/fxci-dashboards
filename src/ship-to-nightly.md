@@ -148,6 +148,17 @@ const METRICS = [
   {key: "cimain", title: "CI on main", span: 2, countless: true, cutoff: "ci", format: formatWait, series: ciPair("merge", ["#e58aa6", "#b5365e"])},
   {key: "waiting", title: "Merged to main until its Nightly starts", span: 2, countless: true, cutoff: "publish", format: formatWait, series: stagePair("waiting", ["#f0a8bd", "#c2476f"])},
   {key: "build", title: "Nightly build and publish", span: 2, countless: true, cutoff: "publish", format: formatWait, series: stagePair("build", ["#9fb6e8", "#5b6abf"])},
+  {
+    key: "pernightly",
+    title: "Revisions per Nightly",
+    span: 2,
+    countless: true,
+    format: formatCount,
+    points: {
+      of: (items) => items.filter((item) => item.kind === "nightly" && item.end).map((nightly) => ({time: nightly.time, value: nightly.landed, nightly})),
+      color: "#1b8a9e"
+    }
+  },
   {key: "merges", title: "Merges to main", countless: true, format: formatCount, series: [{key: "merges", title: "merges", value: (items) => items.filter((item) => item.kind === "merge").length, color: "#5b6abf"}]},
   {
     key: "closed",
@@ -322,12 +333,13 @@ function itemsIn(domain, requester) {
   return [
     ...landings.filter((landing) => inDomain(domain, landing.time) && (!requester || landing.journey.requester === requester)),
     ...merges.filter((merge) => inDomain(domain, merge.time)),
+    ...nightlyEnds.filter((nightly) => inDomain(domain, nightly.time)),
     ...autolandPushes.filter((push) => inDomain(domain, push.time)),
     ...closures.filter((closure) => inDomain(domain, closure.time))
   ];
 }
 
-function metricsBlock(metrics, items, width, domain, {titled = true, inset, headline = true, axes = false} = {}) {
+function metricsBlock(metrics, items, width, domain, {titled = true, inset, headline = true, axes = false, describePoint} = {}) {
   return metricsRow({
     items,
     metrics,
@@ -340,7 +352,8 @@ function metricsBlock(metrics, items, width, domain, {titled = true, inset, head
     titled,
     headline,
     axes,
-    inset
+    inset,
+    describePoint
   });
 }
 
@@ -560,7 +573,7 @@ function section(width, hidden, state, requester, domain) {
       draw: (ownHidden) => (shown.length ? timelineChart({shown, width, hidden: ownHidden, domain}) : none())
     },
     "chart-metrics": {groups: () => null, draw: () => metricsBlock(TOP_LINE, items, width, domain)},
-    ...Object.fromEntries(CHART_BLOCKS.map(({chartKey, metric}) => [chartKey, {groups: () => null, draw: () => metricsBlock([metric], items, width, domain, {titled: false, headline: false, axes: true, inset: {left: TIMELINE_LEFT, right: MARGINS.right}})}]))
+    ...Object.fromEntries(CHART_BLOCKS.map(({chartKey, metric}) => [chartKey, {groups: () => null, draw: () => metricsBlock([metric], items, width, domain, {titled: false, headline: false, axes: true, inset: {left: TIMELINE_LEFT, right: MARGINS.right}, describePoint: ({nightly}) => nightlyLines(nightly)})}]))
   };
   const block = (item) =>
     collapsibleBlock(item, {

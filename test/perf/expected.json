@@ -496,18 +496,22 @@
           [
             "",
             ""
+          ],
+          [
+            "",
+            ""
           ]
         ],
-        "svgs": 29,
-        "circles": 0,
-        "lines": 43,
-        "paths": 140,
+        "svgs": 30,
+        "circles": 10,
+        "lines": 44,
+        "paths": 150,
         "anchors": 0,
-        "nodes": 604,
-        "bodyNodes": 737,
+        "nodes": 654,
+        "bodyNodes": 787,
         "inlineErrors": 0,
-        "html": "fcde12c68276d6d6",
-        "styles": "21152354a3b16aca"
+        "html": "4e2f39327a39c1b7",
+        "styles": "6095fe1f0162c241"
       },
       "hover": {
         "landed": {
@@ -542,6 +546,9 @@
         },
         "build": {
           "tooltips": 7
+        },
+        "revisions per Nightly": {
+          "tooltips": 10
         }
       },
       "pin": {
@@ -591,11 +598,11 @@
             "true"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 43,
-          "nodes": 603,
-          "html": "8bed8f673a6bb06a",
-          "styles": "7244641c81742351"
+          "circles": 10,
+          "lines": 44,
+          "nodes": 653,
+          "html": "f0a73f5c6a574557",
+          "styles": "cbf9878af3fbb488"
         },
         "shown": {
           "pressed": [
@@ -610,11 +617,11 @@
             "true"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 43,
-          "nodes": 604,
-          "html": "115594df560f40fa",
-          "styles": "82d7459c8f1fb214"
+          "circles": 10,
+          "lines": 44,
+          "nodes": 654,
+          "html": "b470b662f9057dda",
+          "styles": "0b3c6c403d6aa85d"
         },
         "alone": {
           "pressed": [
@@ -629,11 +636,11 @@
             "false"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 43,
-          "nodes": 597,
-          "html": "e1cb5c49a67e3c9d",
-          "styles": "98e8c18c6dcd7a8d"
+          "circles": 10,
+          "lines": 44,
+          "nodes": 647,
+          "html": "996eaf336496c6c3",
+          "styles": "519a233aa258fe94"
         },
         "all": {
           "pressed": [
@@ -648,20 +655,20 @@
             "true"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 43,
-          "nodes": 604,
-          "html": "115594df560f40fa",
-          "styles": "82d7459c8f1fb214"
+          "circles": 10,
+          "lines": 44,
+          "nodes": 654,
+          "html": "b470b662f9057dda",
+          "styles": "0b3c6c403d6aa85d"
         },
         "collapsed": {
           "pressed": [],
           "charts": 0,
-          "circles": 0,
-          "lines": 20,
-          "nodes": 439,
-          "html": "0d6b2ffb93339d19",
-          "styles": "bebd45fd1c72da27"
+          "circles": 10,
+          "lines": 21,
+          "nodes": 489,
+          "html": "fd8cc6cef50ea0b5",
+          "styles": "ba35ed57cb6fa9eb"
         },
         "expanded": {
           "pressed": [
@@ -676,11 +683,11 @@
             "true"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 43,
-          "nodes": 604,
-          "html": "115594df560f40fa",
-          "styles": "82d7459c8f1fb214"
+          "circles": 10,
+          "lines": 44,
+          "nodes": 654,
+          "html": "b470b662f9057dda",
+          "styles": "0b3c6c403d6aa85d"
         },
         "restored": true
       },
@@ -737,18 +744,22 @@
           [
             "",
             ""
+          ],
+          [
+            "",
+            ""
           ]
         ],
-        "svgs": 29,
-        "circles": 0,
-        "lines": 34,
-        "paths": 107,
+        "svgs": 30,
+        "circles": 4,
+        "lines": 35,
+        "paths": 113,
         "anchors": 0,
-        "nodes": 485,
-        "bodyNodes": 623,
+        "nodes": 521,
+        "bodyNodes": 659,
         "inlineErrors": 0,
-        "html": "7ad799c3f3f879aa",
-        "styles": "21152354a3b16aca"
+        "html": "1237fcd75d6ff84d",
+        "styles": "6095fe1f0162c241"
       },
       "errors": []
     },
@@ -802,18 +813,22 @@
           [
             "",
             ""
+          ],
+          [
+            "",
+            ""
           ]
         ],
-        "svgs": 29,
-        "circles": 0,
-        "lines": 48,
-        "paths": 144,
+        "svgs": 30,
+        "circles": 126,
+        "lines": 49,
+        "paths": 154,
         "anchors": 0,
-        "nodes": 617,
-        "bodyNodes": 750,
+        "nodes": 783,
+        "bodyNodes": 916,
         "inlineErrors": 0,
-        "html": "ef49f255db33db39",
-        "styles": "21152354a3b16aca"
+        "html": "0f1add661a4b7600",
+        "styles": "6095fe1f0162c241"
       },
       "hover": {
         "landed": {
@@ -848,6 +863,9 @@
         },
         "build": {
           "tooltips": 88
+        },
+        "revisions per Nightly": {
+          "tooltips": 123
         }
       },
       "pin": {
@@ -897,11 +915,11 @@
             "true"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 48,
-          "nodes": 616,
-          "html": "839da6e82eae3e54",
-          "styles": "7244641c81742351"
+          "circles": 126,
+          "lines": 49,
+          "nodes": 782,
+          "html": "812e6d77c8d06d86",
+          "styles": "e994e9971f4fe5b2"
         },
         "shown": {
           "pressed": [
@@ -916,11 +934,11 @@
             "true"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 48,
-          "nodes": 617,
-          "html": "051786110613c65f",
-          "styles": "82d7459c8f1fb214"
+          "circles": 126,
+          "lines": 49,
+          "nodes": 783,
+          "html": "e21d523fe44d7c54",
+          "styles": "7cd7082741777826"
         },
         "alone": {
           "pressed": [
@@ -935,11 +953,11 @@
             "false"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 48,
-          "nodes": 610,
-          "html": "38dff8f0876a23ec",
-          "styles": "98e8c18c6dcd7a8d"
+          "circles": 126,
+          "lines": 49,
+          "nodes": 776,
+          "html": "457b8c0931bfc2b8",
+          "styles": "f50c35040646363b"
         },
         "all": {
           "pressed": [
@@ -954,20 +972,20 @@
             "true"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 48,
-          "nodes": 617,
-          "html": "051786110613c65f",
-          "styles": "82d7459c8f1fb214"
+          "circles": 126,
+          "lines": 49,
+          "nodes": 783,
+          "html": "e21d523fe44d7c54",
+          "styles": "7cd7082741777826"
         },
         "collapsed": {
           "pressed": [],
           "charts": 0,
-          "circles": 0,
-          "lines": 20,
-          "nodes": 437,
-          "html": "d26eae5984f26df0",
-          "styles": "bebd45fd1c72da27"
+          "circles": 126,
+          "lines": 21,
+          "nodes": 603,
+          "html": "480c1119e768feee",
+          "styles": "b2ed87432df1c222"
         },
         "expanded": {
           "pressed": [
@@ -982,11 +1000,11 @@
             "true"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 48,
-          "nodes": 617,
-          "html": "051786110613c65f",
-          "styles": "82d7459c8f1fb214"
+          "circles": 126,
+          "lines": 49,
+          "nodes": 783,
+          "html": "e21d523fe44d7c54",
+          "styles": "7cd7082741777826"
         },
         "restored": true
       },
@@ -1043,18 +1061,22 @@
           [
             "",
             ""
+          ],
+          [
+            "",
+            ""
           ]
         ],
-        "svgs": 29,
-        "circles": 0,
-        "lines": 39,
-        "paths": 121,
+        "svgs": 30,
+        "circles": 33,
+        "lines": 40,
+        "paths": 128,
         "anchors": 0,
-        "nodes": 517,
-        "bodyNodes": 655,
+        "nodes": 584,
+        "bodyNodes": 722,
         "inlineErrors": 0,
-        "html": "727789cbde692d33",
-        "styles": "21152354a3b16aca"
+        "html": "5b0d8dc70ac5062b",
+        "styles": "6095fe1f0162c241"
       },
       "errors": []
     },
@@ -1108,18 +1130,22 @@
           [
             "",
             ""
+          ],
+          [
+            "",
+            ""
           ]
         ],
-        "svgs": 29,
-        "circles": 0,
-        "lines": 45,
-        "paths": 125,
+        "svgs": 30,
+        "circles": 44,
+        "lines": 46,
+        "paths": 133,
         "anchors": 0,
-        "nodes": 576,
-        "bodyNodes": 709,
+        "nodes": 656,
+        "bodyNodes": 789,
         "inlineErrors": 0,
-        "html": "b710a1dd25d26b19",
-        "styles": "21152354a3b16aca"
+        "html": "15ecd33520e9bf38",
+        "styles": "6095fe1f0162c241"
       },
       "hover": {
         "landed": {
@@ -1154,6 +1180,9 @@
         },
         "build": {
           "tooltips": 30
+        },
+        "revisions per Nightly": {
+          "tooltips": 45
         }
       },
       "pin": {
@@ -1203,11 +1232,11 @@
             "true"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 45,
-          "nodes": 575,
-          "html": "5d56b696a8064e8d",
-          "styles": "7244641c81742351"
+          "circles": 44,
+          "lines": 46,
+          "nodes": 655,
+          "html": "da4919e0c6296fcd",
+          "styles": "e994e9971f4fe5b2"
         },
         "shown": {
           "pressed": [
@@ -1222,11 +1251,11 @@
             "true"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 45,
-          "nodes": 576,
-          "html": "c6ef02bd44e2f268",
-          "styles": "82d7459c8f1fb214"
+          "circles": 44,
+          "lines": 46,
+          "nodes": 656,
+          "html": "d429f469d4656e5e",
+          "styles": "7cd7082741777826"
         },
         "alone": {
           "pressed": [
@@ -1241,11 +1270,11 @@
             "false"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 45,
-          "nodes": 569,
-          "html": "f83a23d3d00e7028",
-          "styles": "98e8c18c6dcd7a8d"
+          "circles": 44,
+          "lines": 46,
+          "nodes": 649,
+          "html": "94f20e99ea22ae33",
+          "styles": "f50c35040646363b"
         },
         "all": {
           "pressed": [
@@ -1260,20 +1289,20 @@
             "true"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 45,
-          "nodes": 576,
-          "html": "c6ef02bd44e2f268",
-          "styles": "82d7459c8f1fb214"
+          "circles": 44,
+          "lines": 46,
+          "nodes": 656,
+          "html": "d429f469d4656e5e",
+          "styles": "7cd7082741777826"
         },
         "collapsed": {
           "pressed": [],
           "charts": 0,
-          "circles": 0,
-          "lines": 20,
-          "nodes": 409,
-          "html": "08c96b7f6a512290",
-          "styles": "bebd45fd1c72da27"
+          "circles": 44,
+          "lines": 21,
+          "nodes": 489,
+          "html": "753ae985bb8a8eaa",
+          "styles": "b2ed87432df1c222"
         },
         "expanded": {
           "pressed": [
@@ -1288,11 +1317,11 @@
             "true"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 45,
-          "nodes": 576,
-          "html": "c6ef02bd44e2f268",
-          "styles": "82d7459c8f1fb214"
+          "circles": 44,
+          "lines": 46,
+          "nodes": 656,
+          "html": "d429f469d4656e5e",
+          "styles": "7cd7082741777826"
         },
         "restored": true
       },
@@ -1349,18 +1378,22 @@
           [
             "",
             ""
+          ],
+          [
+            "",
+            ""
           ]
         ],
-        "svgs": 29,
-        "circles": 0,
-        "lines": 33,
-        "paths": 121,
+        "svgs": 30,
+        "circles": 15,
+        "lines": 34,
+        "paths": 129,
         "anchors": 0,
-        "nodes": 511,
-        "bodyNodes": 649,
+        "nodes": 562,
+        "bodyNodes": 700,
         "inlineErrors": 0,
-        "html": "0027e8aae0bc9fc2",
-        "styles": "21152354a3b16aca"
+        "html": "b8925533ffb6b145",
+        "styles": "6095fe1f0162c241"
       },
       "errors": []
     },
@@ -1414,18 +1447,22 @@
           [
             "",
             ""
+          ],
+          [
+            "",
+            ""
           ]
         ],
-        "svgs": 29,
-        "circles": 0,
-        "lines": 33,
-        "paths": 141,
+        "svgs": 30,
+        "circles": 8,
+        "lines": 34,
+        "paths": 150,
         "anchors": 0,
-        "nodes": 551,
-        "bodyNodes": 719,
+        "nodes": 597,
+        "bodyNodes": 765,
         "inlineErrors": 0,
-        "html": "564f6eeda571ab03",
-        "styles": "21152354a3b16aca"
+        "html": "4c0ccc25094d58eb",
+        "styles": "6095fe1f0162c241"
       },
       "hover": {
         "landed": {
@@ -1460,6 +1497,9 @@
         },
         "build": {
           "tooltips": 7
+        },
+        "revisions per Nightly": {
+          "tooltips": 9
         }
       },
       "pin": {
@@ -1509,11 +1549,11 @@
             "true"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 33,
-          "nodes": 550,
-          "html": "d2f7fe665c9df4bf",
-          "styles": "7244641c81742351"
+          "circles": 8,
+          "lines": 34,
+          "nodes": 596,
+          "html": "7d1a31b3e51e9f3b",
+          "styles": "cbf9878af3fbb488"
         },
         "shown": {
           "pressed": [
@@ -1528,11 +1568,11 @@
             "true"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 33,
-          "nodes": 551,
-          "html": "832ac9183085c0d3",
-          "styles": "82d7459c8f1fb214"
+          "circles": 8,
+          "lines": 34,
+          "nodes": 597,
+          "html": "79d89e802b3fc827",
+          "styles": "0b3c6c403d6aa85d"
         },
         "alone": {
           "pressed": [
@@ -1547,11 +1587,11 @@
             "false"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 33,
-          "nodes": 544,
-          "html": "39493d7cd7273bd6",
-          "styles": "98e8c18c6dcd7a8d"
+          "circles": 8,
+          "lines": 34,
+          "nodes": 590,
+          "html": "202def64b05c1a7f",
+          "styles": "519a233aa258fe94"
         },
         "all": {
           "pressed": [
@@ -1566,20 +1606,20 @@
             "true"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 33,
-          "nodes": 551,
-          "html": "832ac9183085c0d3",
-          "styles": "82d7459c8f1fb214"
+          "circles": 8,
+          "lines": 34,
+          "nodes": 597,
+          "html": "79d89e802b3fc827",
+          "styles": "0b3c6c403d6aa85d"
         },
         "collapsed": {
           "pressed": [],
           "charts": 0,
-          "circles": 0,
-          "lines": 12,
-          "nodes": 393,
-          "html": "dd6a33828bb1387b",
-          "styles": "bebd45fd1c72da27"
+          "circles": 8,
+          "lines": 13,
+          "nodes": 439,
+          "html": "f918051a40ccaa97",
+          "styles": "ba35ed57cb6fa9eb"
         },
         "expanded": {
           "pressed": [
@@ -1594,11 +1634,11 @@
             "true"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 33,
-          "nodes": 551,
-          "html": "832ac9183085c0d3",
-          "styles": "82d7459c8f1fb214"
+          "circles": 8,
+          "lines": 34,
+          "nodes": 597,
+          "html": "79d89e802b3fc827",
+          "styles": "0b3c6c403d6aa85d"
         },
         "restored": true
       },
@@ -1655,18 +1695,22 @@
           [
             "",
             ""
+          ],
+          [
+            "",
+            ""
           ]
         ],
-        "svgs": 29,
-        "circles": 0,
-        "lines": 31,
-        "paths": 105,
+        "svgs": 30,
+        "circles": 4,
+        "lines": 32,
+        "paths": 110,
         "anchors": 0,
-        "nodes": 477,
-        "bodyNodes": 650,
+        "nodes": 511,
+        "bodyNodes": 684,
         "inlineErrors": 0,
-        "html": "79ce58468af8ec3b",
-        "styles": "21152354a3b16aca"
+        "html": "ebd74983c131bd26",
+        "styles": "6095fe1f0162c241"
       },
       "errors": []
     },
@@ -1720,18 +1764,22 @@
           [
             "",
             ""
+          ],
+          [
+            "",
+            ""
           ]
         ],
-        "svgs": 29,
-        "circles": 0,
-        "lines": 43,
-        "paths": 151,
+        "svgs": 30,
+        "circles": 10,
+        "lines": 44,
+        "paths": 161,
         "anchors": 0,
-        "nodes": 617,
-        "bodyNodes": 750,
+        "nodes": 667,
+        "bodyNodes": 800,
         "inlineErrors": 0,
-        "html": "da5319f210a73de0",
-        "styles": "21152354a3b16aca"
+        "html": "a0fa444942734701",
+        "styles": "6095fe1f0162c241"
       },
       "hover": {
         "landed": {
@@ -1766,6 +1814,9 @@
         },
         "build": {
           "tooltips": 7
+        },
+        "revisions per Nightly": {
+          "tooltips": 10
         }
       },
       "pin": {
@@ -1815,11 +1866,11 @@
             "true"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 43,
-          "nodes": 615,
-          "html": "a3c793bb4c736d31",
-          "styles": "7244641c81742351"
+          "circles": 10,
+          "lines": 44,
+          "nodes": 665,
+          "html": "e8c28df32461e58f",
+          "styles": "cbf9878af3fbb488"
         },
         "shown": {
           "pressed": [
@@ -1834,11 +1885,11 @@
             "true"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 43,
-          "nodes": 617,
-          "html": "3eb0bf9685b9b752",
-          "styles": "82d7459c8f1fb214"
+          "circles": 10,
+          "lines": 44,
+          "nodes": 667,
+          "html": "decb6f81345c860a",
+          "styles": "0b3c6c403d6aa85d"
         },
         "alone": {
           "pressed": [
@@ -1853,11 +1904,11 @@
             "false"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 43,
-          "nodes": 603,
-          "html": "c78cb850a9ef35db",
-          "styles": "98e8c18c6dcd7a8d"
+          "circles": 10,
+          "lines": 44,
+          "nodes": 653,
+          "html": "e77bad5088692a88",
+          "styles": "519a233aa258fe94"
         },
         "all": {
           "pressed": [
@@ -1872,20 +1923,20 @@
             "true"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 43,
-          "nodes": 617,
-          "html": "3eb0bf9685b9b752",
-          "styles": "82d7459c8f1fb214"
+          "circles": 10,
+          "lines": 44,
+          "nodes": 667,
+          "html": "decb6f81345c860a",
+          "styles": "0b3c6c403d6aa85d"
         },
         "collapsed": {
           "pressed": [],
           "charts": 0,
-          "circles": 0,
-          "lines": 20,
-          "nodes": 439,
-          "html": "0d6b2ffb93339d19",
-          "styles": "bebd45fd1c72da27"
+          "circles": 10,
+          "lines": 21,
+          "nodes": 489,
+          "html": "fd8cc6cef50ea0b5",
+          "styles": "ba35ed57cb6fa9eb"
         },
         "expanded": {
           "pressed": [
@@ -1900,11 +1951,11 @@
             "true"
           ],
           "charts": 1,
-          "circles": 0,
-          "lines": 43,
-          "nodes": 617,
-          "html": "3eb0bf9685b9b752",
-          "styles": "82d7459c8f1fb214"
+          "circles": 10,
+          "lines": 44,
+          "nodes": 667,
+          "html": "decb6f81345c860a",
+          "styles": "0b3c6c403d6aa85d"
         },
         "restored": true
       },
@@ -1961,18 +2012,22 @@
           [
             "",
             ""
+          ],
+          [
+            "",
+            ""
           ]
         ],
-        "svgs": 29,
-        "circles": 0,
-        "lines": 34,
-        "paths": 114,
+        "svgs": 30,
+        "circles": 4,
+        "lines": 35,
+        "paths": 120,
         "anchors": 0,
-        "nodes": 494,
-        "bodyNodes": 632,
+        "nodes": 530,
+        "bodyNodes": 668,
         "inlineErrors": 0,
-        "html": "2da28a85cf5a8e9f",
-        "styles": "21152354a3b16aca"
+        "html": "4e0bfb21966eefaf",
+        "styles": "6095fe1f0162c241"
       },
       "errors": []
     }
