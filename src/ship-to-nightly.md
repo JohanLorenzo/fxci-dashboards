@@ -147,6 +147,7 @@ const METRICS = [
   {key: "autoland", title: "On autoland until merged to main", span: 2, countless: true, cutoff: "publish", format: formatWait, series: stagePair("autoland", ["#f1c27d", "#d98324"])},
   {key: "cimain", title: "CI on main", span: 2, countless: true, cutoff: "ci", format: formatWait, series: ciPair("merge", ["#e58aa6", "#b5365e"])},
   {key: "waiting", title: "Merged to main until its Nightly starts", span: 2, countless: true, cutoff: "publish", format: formatWait, series: stagePair("waiting", ["#f0a8bd", "#c2476f"])},
+  {key: "build", title: "Nightly build and publish", span: 2, countless: true, cutoff: "publish", format: formatWait, series: stagePair("build", ["#9fb6e8", "#5b6abf"])},
   {key: "merges", title: "Merges to main", countless: true, format: formatCount, series: [{key: "merges", title: "merges", value: (items) => items.filter((item) => item.kind === "merge").length, color: "#5b6abf"}]},
   {
     key: "closed",
