@@ -144,6 +144,7 @@ const METRICS = [
   },
   {key: "queue", title: "Waiting in the Lando queue", span: 2, countless: true, cutoff: "publish", format: formatWait, series: stagePair("queue", ["#b9b4aa", "#6b665e"])},
   {key: "ciautoland", title: "CI on autoland", span: 2, countless: true, cutoff: "ci", format: formatWait, series: ciPair("push", ["#e8b07a", "#c46a10"])},
+  {key: "autoland", title: "On autoland until merged to main", span: 2, countless: true, cutoff: "publish", format: formatWait, series: stagePair("autoland", ["#f1c27d", "#d98324"])},
   {key: "merges", title: "Merges to main", countless: true, format: formatCount, series: [{key: "merges", title: "merges", value: (items) => items.filter((item) => item.kind === "merge").length, color: "#5b6abf"}]},
   {
     key: "closed",
