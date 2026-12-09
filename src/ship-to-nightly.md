@@ -8,7 +8,7 @@ toc: false
 How long a patch takes from "Land" in Phabricator to a shipped Nightly.
 
 ```js
-import {archiveAutolandUrl, archiveNightlyUrl, barOf, buildIdOf, closureSummary, durationsOf, hgEdgePushlogUrl, inCohort, journeyOf, matchesQuery, mergesOf, nightliesOf, parseBackouts, parseRevision, PUBLISH_HORIZON_S, STAGE_INFO, statusOf, UNMATCHED_AFTER_S, watermarksOf} from "./_journey.js";
+import {archiveAutolandUrl, archiveNightlyUrl, barOf, buildIdOf, closureSummary, durationsOf, hgEdgePushlogUrl, inCohort, journeyOf, matchesQuery, mergesOf, nightliesOf, parseBackouts, parseRevision, PUBLISH_HORIZON_S, quantile, STAGE_INFO, statusOf, UNMATCHED_AFTER_S, watermarksOf} from "./_journey.js";
 import {journeyProfile} from "./_journey-profile.js";
 import {openProfile} from "./_profiler.js";
 import {attachPlotHover, createTooltip, timelineLink} from "./_tooltip.js";
@@ -77,16 +77,6 @@ const clampDay = (day) => new Date(Math.min(+DATA_LAST_DAY, Math.max(+DATA_FIRST
 const DEFAULT_DAYS = 7;
 const DEFAULT_FROM = focusDay ? clampDay(new Date(+focusDay - 3 * DAY_MS)) : new Date(Math.max(+DATA_FIRST_DAY, +DATA_LAST_DAY - (DEFAULT_DAYS - 1) * DAY_MS));
 const DEFAULT_TO = focusDay ? clampDay(new Date(+focusDay + 3 * DAY_MS)) : DATA_LAST_DAY;
-const publishCutoff = secondsToDate(publishUntil - PUBLISH_HORIZON_S);
-const CUTOFFS = {
-  publish: {date: publishCutoff, label: "Incomplete after"}
-};
-const METRICS_TITLE = {chartKey: "chart-metrics", title: "Top line metrics"};
-const E2E_TITLE = {chartKey: "chart-endtoend", title: "From Land to a shipped Nightly"};
-const MAX_BARS = 30000;
-const MAX_MARKED = 300;
-const MATCH_COLOR = "#0a84ff";
-const SEARCH_PAUSE_MS = 250;
 ```
 
 ```js
@@ -105,13 +95,36 @@ function formatWait(hours) {
 }
 
 const landingsOf = (items) => items.filter((item) => item.kind === "landing");
+const shippedIn = (cohort) => (items) => landingsOf(items).filter((landing) => landing[cohort] && landing.status === "shipped");
+const hoursOf = (seconds) => (seconds === undefined ? undefined : seconds / 3600);
+const percentile = (cohort, key, share) => (items) => hoursOf(quantile(shippedIn(cohort)(items).map((landing) => landing.durations[key]), share));
 const settled = (items) => landingsOf(items).filter((landing) => landing.publishCohort && (landing.status === "shipped" || landing.status === "backed out"));
+const BLUES = ["#86b4ea", "#2f74d0", "#163f7a"];
 const closedHours = (items) => d3.sum(items.filter((item) => item.kind === "closure"), (item) => item.hours);
 
 // Every tile counts its items by day: a landing by the day it was requested, a merge by
 // the day it happened, a closure by the day it began.
-const TOP_LINE = [
-  {key: "landed", title: "Revisions landed", countless: true, format: formatCount, series: [{key: "landed", title: "revisions", value: (items) => landingsOf(items).length, color: "#8a4fb5"}]},
+const METRICS = [
+  {
+    key: "endtoend",
+    title: "Land to published in a Nightly",
+    span: 3,
+    countless: true,
+    cutoff: "publish",
+    format: formatWait,
+    series: [
+      {key: "p50", title: "p50", value: percentile("publishCohort", "total", 0.5), color: BLUES[0]},
+      {key: "p90", title: "p90", value: percentile("publishCohort", "total", 0.9), color: BLUES[1]},
+      {key: "p99", title: "p99", value: percentile("publishCohort", "total", 0.99), color: BLUES[2]}
+    ]
+  },
+  {
+    key: "landed",
+    title: "Revisions landed",
+    countless: true,
+    format: formatCount,
+    series: [{key: "landed", title: "revisions", value: (items) => landingsOf(items).length, color: "#8a4fb5"}]
+  },
   {key: "merges", title: "Merges to main", countless: true, format: formatCount, series: [{key: "merges", title: "merges", value: (items) => items.filter((item) => item.kind === "merge").length, color: "#5b6abf"}]},
   {
     key: "closed",
@@ -137,6 +150,21 @@ const TOP_LINE = [
     series: [{key: "afternightly", title: "revisions", value: (items) => landingsOf(items).filter(({journey}) => journey.backedOut && journey.published !== null && journey.published < journey.backout).length, color: "#7a1f26"}]
   }
 ];
+
+const TOP_LINE_KEYS = ["landed", "merges", "closed", "backedout", "afternightly"];
+const TOP_LINE = METRICS.filter(({key}) => TOP_LINE_KEYS.includes(key));
+const CHART_BLOCKS = METRICS.filter(({key}) => !TOP_LINE_KEYS.includes(key)).map((metric) => ({chartKey: `metric-${metric.key}`, title: metric.title, metric}));
+
+const publishCutoff = secondsToDate(publishUntil - PUBLISH_HORIZON_S);
+const CUTOFFS = {
+  publish: {date: publishCutoff, label: "Incomplete after"}
+};
+const METRICS_TITLE = {chartKey: "chart-metrics", title: "Top line metrics"};
+const E2E_TITLE = {chartKey: "chart-endtoend", title: "From Land to a shipped Nightly"};
+const MAX_BARS = 30000;
+const MAX_MARKED = 300;
+const MATCH_COLOR = "#0a84ff";
+const SEARCH_PAUSE_MS = 250;
 ```
 
 ```js
@@ -273,15 +301,20 @@ function itemsIn(domain, requester) {
   ];
 }
 
-function metricsBlock(metrics, items, width, domain) {
+function metricsBlock(metrics, items, width, domain, {titled = true, inset, headline = true, axes = false} = {}) {
   return metricsRow({
     items,
     metrics,
     domain,
     width,
     tooltip,
+    noun: "item",
     dayLabel: formatWeekday,
-    cutoffs: CUTOFFS
+    cutoffs: CUTOFFS,
+    titled,
+    headline,
+    axes,
+    inset
   });
 }
 
@@ -500,7 +533,8 @@ function section(width, hidden, state, requester, domain) {
       groups: () => (shown.length ? timelineGroups() : null),
       draw: (ownHidden) => (shown.length ? timelineChart({shown, width, hidden: ownHidden, domain}) : none())
     },
-    "chart-metrics": {groups: () => null, draw: () => metricsBlock(TOP_LINE, items, width, domain)}
+    "chart-metrics": {groups: () => null, draw: () => metricsBlock(TOP_LINE, items, width, domain)},
+    ...Object.fromEntries(CHART_BLOCKS.map(({chartKey, metric}) => [chartKey, {groups: () => null, draw: () => metricsBlock([metric], items, width, domain, {titled: false, headline: false, axes: true, inset: {left: TIMELINE_LEFT, right: MARGINS.right}})}]))
   };
   const block = (item) =>
     collapsibleBlock(item, {
@@ -511,7 +545,7 @@ function section(width, hidden, state, requester, domain) {
       cache: blockCache,
       body: ({chartKey}, ownHidden) => ({groups: bodies[chartKey].groups(), content: bodies[chartKey].draw(ownHidden)})
     });
-  const element = htl.html`<section class="sn-section">${[METRICS_TITLE, E2E_TITLE].map(block)}</section>`;
+  const element = htl.html`<section class="sn-section">${[METRICS_TITLE, E2E_TITLE, ...CHART_BLOCKS].map(block)}</section>`;
   syncCharts(element, domain, (from, to) => setRange(d3.utcDay.floor(from), d3.utcDay.floor(new Date(Math.max(+from, +to - 1)))), tooltip);
   return element;
 }
@@ -758,4 +792,3 @@ const {setHiddenKeys, setHidden} = hiddenKeys;
 <div class="card" id="sn-charts">
   ${resize((width) => section(width, hidden, {setHidden, setHiddenKeys}, requester, domain))}
 </div>
-

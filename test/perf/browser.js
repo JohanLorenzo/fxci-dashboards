@@ -120,7 +120,7 @@ export async function pageFacts(page, {root, tiles}) {
   const {html, styles, ...facts} = await page.evaluate(
     ({root, tiles, properties}) => {
       const box = document.querySelector(root);
-      const text = (element) => element.innerText.replace(/\s+/g, " ").trim();
+      const text = (element) => (element ? element.innerText.replace(/\s+/g, " ").trim() : "");
       const styled = [...box.querySelectorAll("*")]
         .filter((element) => !element.closest("svg") || element.tagName === "svg")
         .map((element) => {
