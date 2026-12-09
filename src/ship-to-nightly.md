@@ -99,6 +99,10 @@ const shippedIn = (cohort) => (items) => landingsOf(items).filter((landing) => l
 const hoursOf = (seconds) => (seconds === undefined ? undefined : seconds / 3600);
 const percentile = (cohort, key, share) => (items) => hoursOf(quantile(shippedIn(cohort)(items).map((landing) => landing.durations[key]), share));
 const settled = (items) => landingsOf(items).filter((landing) => landing.publishCohort && (landing.status === "shipped" || landing.status === "backed out"));
+const stagePair = (key, color) => [
+  {key: "p50", title: "p50", value: percentile("publishCohort", key, 0.5), color: color[0]},
+  {key: "p95", title: "p95", value: percentile("publishCohort", key, 0.95), color: color[1]}
+];
 const BLUES = ["#86b4ea", "#2f74d0", "#163f7a"];
 const closedHours = (items) => d3.sum(items.filter((item) => item.kind === "closure"), (item) => item.hours);
 
@@ -125,6 +129,7 @@ const METRICS = [
     format: formatCount,
     series: [{key: "landed", title: "revisions", value: (items) => landingsOf(items).length, color: "#8a4fb5"}]
   },
+  {key: "queue", title: "Waiting in the Lando queue", span: 2, countless: true, cutoff: "publish", format: formatWait, series: stagePair("queue", ["#b9b4aa", "#6b665e"])},
   {key: "merges", title: "Merges to main", countless: true, format: formatCount, series: [{key: "merges", title: "merges", value: (items) => items.filter((item) => item.kind === "merge").length, color: "#5b6abf"}]},
   {
     key: "closed",
