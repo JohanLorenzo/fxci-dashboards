@@ -35,7 +35,8 @@ const SHIP_TO_NIGHTLY = {
     {name: "end to end", chart: 6},
     {name: "queue", chart: 7},
     {name: "CI on autoland", chart: 8},
-    {name: "autoland", chart: 9}
+    {name: "autoland", chart: 9},
+    {name: "CI on main", chart: 10}
   ],
   pin: {chart: 5},
   legend: {block: 1, entry: 1},

@@ -49,7 +49,7 @@ const landings = journeys
   .sort((a, b) => a.time - b.time);
 // The CI of a push is only final once it had time to finish, so the tiles count the pushes that had.
 const ciFinal = (pushedAt) => pushedAt <= marks.treeherderUntil - PUBLISH_HORIZON_S;
-const merges = mergesOf(journeys).map((merge) => ({kind: "merge", time: secondsToDate(merge.merged), ...merge}));
+const merges = mergesOf(journeys).map(({merged, ciDone, ...merge}) => ({kind: "merge", time: secondsToDate(merged), ci: ciDone === null ? null : ciDone - merged, final: ciFinal(merged), ...merge}));
 const autolandPushes = [...new Map(journeys.filter((journey) => journey.autolandRev && journey.pushed !== null).map((journey) => [journey.autolandRev, journey])).values()].map((journey) => ({
   kind: "push",
   time: secondsToDate(journey.pushed),
@@ -145,6 +145,7 @@ const METRICS = [
   {key: "queue", title: "Waiting in the Lando queue", span: 2, countless: true, cutoff: "publish", format: formatWait, series: stagePair("queue", ["#b9b4aa", "#6b665e"])},
   {key: "ciautoland", title: "CI on autoland", span: 2, countless: true, cutoff: "ci", format: formatWait, series: ciPair("push", ["#e8b07a", "#c46a10"])},
   {key: "autoland", title: "On autoland until merged to main", span: 2, countless: true, cutoff: "publish", format: formatWait, series: stagePair("autoland", ["#f1c27d", "#d98324"])},
+  {key: "cimain", title: "CI on main", span: 2, countless: true, cutoff: "ci", format: formatWait, series: ciPair("merge", ["#e58aa6", "#b5365e"])},
   {key: "merges", title: "Merges to main", countless: true, format: formatCount, series: [{key: "merges", title: "merges", value: (items) => items.filter((item) => item.kind === "merge").length, color: "#5b6abf"}]},
   {
     key: "closed",
