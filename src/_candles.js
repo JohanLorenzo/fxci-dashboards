@@ -7,8 +7,10 @@ import {dateAxis, MARGINS} from "./_time-charts.js";
 import {attachPlotHover, nearestBar} from "./_tooltip.js";
 
 // The scales come from `maxHours`, so that filtering the items does not rescale the
-// chart. Segments hidden by the legend are left out and the others close ranks, so
-// the dot is at the top of what is left.
+// chart, and what is taller than it is cut there. Segments hidden by the legend are left
+// out and the others close ranks, so the dot is at the top of what is left. The bars of a
+// segment are one path, because the time the page takes to react to the pointer grows
+// with the number of elements.
 export function candleChart({
   items,
   segments,
@@ -27,17 +29,24 @@ export function candleChart({
   drawnHours = (item, topHours) => topHours(item)
 }) {
   const visible = segments.filter(({key}) => !hidden.has(key));
-  const topHours = (item) => d3.sum(visible, ({key}) => durationsOf(item)[key]) / 3600;
+  const topHours = (item) => Math.min(maxHours, d3.sum(visible, ({key}) => durationsOf(item)[key]) / 3600);
   const ends = visible.length ? items : [];
-  const bars = items.flatMap((item) => {
-    let from = 0;
-    return visible.map(({key}) => {
-      const to = from + durationsOf(item)[key] / 3600;
-      const bar = {time: item.time, key, from, to};
-      from = to;
-      return bar;
+  const barsOf = (list) =>
+    list.flatMap((item) => {
+      let from = 0;
+      return visible.flatMap(({key}) => {
+        if (from >= maxHours) return [];
+        const to = Math.min(maxHours, from + durationsOf(item)[key] / 3600);
+        const bar = [
+          {time: item.time, key, hours: from},
+          {time: item.time, key, hours: to},
+          {time: item.time, key, hours: null}
+        ];
+        from = to;
+        return bar;
+      });
     });
-  });
+  const barOptions = {x: "time", y: "hours", z: "key", stroke: "key", strokeWidth: barWidth, strokeLinecap: "butt"};
   const plot = Plot.plot({
     width,
     height,
@@ -51,7 +60,7 @@ export function candleChart({
     marks: [
       Plot.ruleY([0], {strokeOpacity: 0.3}),
       ...before,
-      Plot.ruleX(bars, {x: "time", y1: "from", y2: "to", stroke: "key", strokeWidth: barWidth}),
+      Plot.line(barsOf(items), barOptions),
       ...(after ? after({topHours, ends}) : [Plot.dot(ends, {x: "time", y: topHours, r: 3, fill: "currentColor"})])
     ]
   });

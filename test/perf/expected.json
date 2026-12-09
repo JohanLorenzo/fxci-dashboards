@@ -41,13 +41,13 @@
         ],
         "svgs": 59,
         "circles": 735,
-        "lines": 3345,
-        "paths": 148,
+        "lines": 56,
+        "paths": 161,
         "anchors": 0,
-        "nodes": 4706,
-        "bodyNodes": 4815,
+        "nodes": 1430,
+        "bodyNodes": 1539,
         "inlineErrors": 0,
-        "html": "bbd843d091473732",
+        "html": "661b49b980c932ec",
         "styles": "7aa8affe2257f8df"
       },
       "hover": {
@@ -105,9 +105,9 @@
           ],
           "charts": 1,
           "circles": 579,
-          "lines": 3345,
-          "nodes": 4550,
-          "html": "31e99972726f4ba3",
+          "lines": 56,
+          "nodes": 1274,
+          "html": "566f4f24e4fb3028",
           "styles": "8076929bb97c3daa"
         },
         "shown": {
@@ -120,9 +120,9 @@
           ],
           "charts": 1,
           "circles": 735,
-          "lines": 3345,
-          "nodes": 4706,
-          "html": "5479b937ec93e1ea",
+          "lines": 56,
+          "nodes": 1430,
+          "html": "dcbdeb23e2b89056",
           "styles": "844526d3867a4a17"
         },
         "alone": {
@@ -135,9 +135,9 @@
           ],
           "charts": 1,
           "circles": 513,
-          "lines": 3345,
-          "nodes": 4484,
-          "html": "7a2c0b015b497bb8",
+          "lines": 56,
+          "nodes": 1208,
+          "html": "f9c6e16d0dbd8243",
           "styles": "f896b1e6d285794e"
         },
         "all": {
@@ -150,18 +150,18 @@
           ],
           "charts": 1,
           "circles": 735,
-          "lines": 3345,
-          "nodes": 4706,
-          "html": "5479b937ec93e1ea",
+          "lines": 56,
+          "nodes": 1430,
+          "html": "dcbdeb23e2b89056",
           "styles": "844526d3867a4a17"
         },
         "collapsed": {
           "pressed": [],
           "charts": 0,
           "circles": 468,
-          "lines": 3338,
-          "nodes": 4370,
-          "html": "3ec353d52700bd14",
+          "lines": 49,
+          "nodes": 1094,
+          "html": "7ecff72338afc865",
           "styles": "4a8c98474beb00e9"
         },
         "expanded": {
@@ -174,9 +174,9 @@
           ],
           "charts": 1,
           "circles": 735,
-          "lines": 3345,
-          "nodes": 4706,
-          "html": "5479b937ec93e1ea",
+          "lines": 56,
+          "nodes": 1430,
+          "html": "dcbdeb23e2b89056",
           "styles": "844526d3867a4a17"
         },
         "restored": true
@@ -218,13 +218,13 @@
         ],
         "svgs": 59,
         "circles": 231,
-        "lines": 1085,
-        "paths": 129,
+        "lines": 45,
+        "paths": 142,
         "anchors": 0,
-        "nodes": 1918,
-        "bodyNodes": 2042,
+        "nodes": 891,
+        "bodyNodes": 1015,
         "inlineErrors": 0,
-        "html": "59865d0e049e9db9",
+        "html": "6e512df5c5c1e201",
         "styles": "7aa8affe2257f8df"
       },
       "errors": []
@@ -263,13 +263,13 @@
         ],
         "svgs": 59,
         "circles": 42,
-        "lines": 230,
-        "paths": 144,
+        "lines": 61,
+        "paths": 157,
         "anchors": 0,
-        "nodes": 924,
-        "bodyNodes": 1033,
+        "nodes": 768,
+        "bodyNodes": 877,
         "inlineErrors": 0,
-        "html": "308be62ef46ac3d0",
+        "html": "dfb0ca6adc795762",
         "styles": "ba99ddf072e7f491"
       },
       "hover": {
@@ -326,9 +326,9 @@
           ],
           "charts": 1,
           "circles": 34,
-          "lines": 230,
-          "nodes": 916,
-          "html": "7e29416edf66a974",
+          "lines": 61,
+          "nodes": 760,
+          "html": "1ee04c19ec99cded",
           "styles": "8b5ef817a56f5781"
         },
         "shown": {
@@ -340,9 +340,9 @@
           ],
           "charts": 1,
           "circles": 42,
-          "lines": 230,
-          "nodes": 924,
-          "html": "661dc18af686af03",
+          "lines": 61,
+          "nodes": 768,
+          "html": "d083f9587c545c2b",
           "styles": "ba99ddf072e7f491"
         },
         "alone": {
@@ -354,9 +354,9 @@
           ],
           "charts": 1,
           "circles": 33,
-          "lines": 230,
-          "nodes": 915,
-          "html": "410bb4db91073055",
+          "lines": 61,
+          "nodes": 759,
+          "html": "1955d17b85ca1aec",
           "styles": "55c7e9c8e250b0d2"
         },
         "all": {
@@ -368,18 +368,18 @@
           ],
           "charts": 1,
           "circles": 42,
-          "lines": 230,
-          "nodes": 924,
-          "html": "661dc18af686af03",
+          "lines": 61,
+          "nodes": 768,
+          "html": "d083f9587c545c2b",
           "styles": "ba99ddf072e7f491"
         },
         "collapsed": {
           "pressed": [],
           "charts": 0,
           "circles": 23,
-          "lines": 224,
-          "nodes": 839,
-          "html": "a27580316b298674",
+          "lines": 55,
+          "nodes": 683,
+          "html": "a3c5f08e3ecd9263",
           "styles": "7a3d4d11d8aa2833"
         },
         "expanded": {
@@ -391,9 +391,9 @@
           ],
           "charts": 1,
           "circles": 42,
-          "lines": 230,
-          "nodes": 924,
-          "html": "661dc18af686af03",
+          "lines": 61,
+          "nodes": 768,
+          "html": "d083f9587c545c2b",
           "styles": "ba99ddf072e7f491"
         },
         "restored": true
@@ -435,13 +435,13 @@
         ],
         "svgs": 56,
         "circles": 21,
-        "lines": 108,
-        "paths": 107,
+        "lines": 56,
+        "paths": 120,
         "anchors": 0,
-        "nodes": 697,
-        "bodyNodes": 821,
+        "nodes": 658,
+        "bodyNodes": 782,
         "inlineErrors": 0,
-        "html": "02d1ace3db57260b",
+        "html": "34bdd5726a344f9f",
         "styles": "29592bed1a9b2db2"
       },
       "errors": []
