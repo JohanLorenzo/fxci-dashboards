@@ -1,5 +1,6 @@
 // Legends whose entries hide and show the series of a chart, the state of what is
 // hidden, and the charts that collapse under their title.
+import * as d3 from "npm:d3";
 import {html, svg} from "npm:htl";
 import {MARGINS} from "./_time-charts.js";
 
@@ -83,13 +84,21 @@ function ensureStyles() {
   document.head.append(style);
 }
 
+// The shapes that Plot names, drawn the way it draws a dot of that radius, so that a legend
+// shows exactly what the chart does.
+const SYMBOL_TYPES = {circle: d3.symbolCircle, cross: d3.symbolCross, times: d3.symbolTimes};
+
 export const LEGEND_MARKERS = {
+  symbol: ({symbol = "circle", r, fill = "none", stroke = "none", strokeWidth = 1}) =>
+    svg`<svg width="14" height="14" aria-hidden="true"><path transform="translate(7,7)" d="${d3.symbol(SYMBOL_TYPES[symbol], r * r * Math.PI)()}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}"></path></svg>`,
   dot: (color) => svg`<svg width="10" height="10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="${color}"></circle></svg>`,
-  ring: (color) => svg`<svg width="10" height="10" aria-hidden="true"><circle cx="5" cy="5" r="3.8" fill="none" stroke="${color}" stroke-width="1.6"></circle></svg>`,
   cross: (color) => svg`<svg width="10" height="10" aria-hidden="true"><path d="M1 1L9 9M1 9L9 1" stroke="${color}" stroke-width="1.6"></path></svg>`,
+  ring: (color) => svg`<svg width="10" height="10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="none" stroke="${color}" stroke-width="1.6"></circle></svg>`,
   diamond: (color) => svg`<svg width="10" height="10" aria-hidden="true"><path d="M5 0.8L9.2 5L5 9.2L0.8 5Z" fill="none" stroke="${color}" stroke-width="1.6"></path></svg>`,
   triangle: (color) => svg`<svg width="10" height="10" aria-hidden="true"><path d="M5 0.9L9.3 9H0.7Z" fill="none" stroke="${color}" stroke-width="1.6" stroke-linejoin="round"></path></svg>`,
   square: (color) => svg`<svg width="10" height="10" aria-hidden="true"><rect x="1" y="1" width="8" height="8" fill="none" stroke="${color}" stroke-width="1.6"></rect></svg>`,
+  line: (color) => svg`<svg width="18" height="10" aria-hidden="true"><path d="M0 5H18" stroke="${color}" stroke-width="1.6"></path></svg>`,
+  rule: (color, alpha) => svg`<svg width="10" height="10" aria-hidden="true"><path d="M5 0V10" stroke="${color}" stroke-opacity="${Math.min(1, alpha + 0.2)}" stroke-width="1.6"></path></svg>`,
   swatch: (color, alpha) => svg`<svg width="10" height="10" aria-hidden="true"><rect width="10" height="10" rx="2" fill="${color}" fill-opacity="${Math.min(1, alpha + 0.2)}"></rect></svg>`,
   event: () => svg`<svg width="18" height="10" aria-hidden="true"><path d="M0 5H18" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.4" stroke-dasharray="2 3"></path></svg>`
 };
@@ -97,8 +106,8 @@ export const LEGEND_MARKERS = {
 // Redrawing replaces the charts, which for a moment leaves the page shorter and
 // would scroll it back up, so the box of the charts keeps its height until they are
 // drawn and the page then goes back to where it was.
-export function hiddenKeysState(boxId) {
-  const input = Object.assign(document.createElement("div"), {value: new Set()});
+export function hiddenKeysState(boxId, hiddenByDefault = []) {
+  const input = Object.assign(document.createElement("div"), {value: new Set(hiddenByDefault)});
   const keepingScroll = (change) => {
     const box = document.getElementById(boxId);
     const top = window.scrollY;

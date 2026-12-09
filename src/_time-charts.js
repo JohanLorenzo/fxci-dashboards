@@ -10,6 +10,7 @@ export const DAY_MS = 86400000;
 export const formatDay = d3.utcFormat("%-d %b");
 export const formatTime = d3.utcFormat("%-d %b %H:%M UTC");
 export const formatWeekday = d3.utcFormat("%a %-d %b");
+export const formatWeekdayTime = d3.utcFormat("%a %-d %b %H:%M UTC");
 
 const TICK_DAYS = [1, 2, 7, 14, 28, 56];
 const TICK_SPACING = 90;

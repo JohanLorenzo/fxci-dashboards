@@ -47,7 +47,7 @@
         "nodes": 4706,
         "bodyNodes": 4815,
         "inlineErrors": 0,
-        "html": "bda12e1bada7b3e1",
+        "html": "bbd843d091473732",
         "styles": "7aa8affe2257f8df"
       },
       "hover": {
@@ -107,7 +107,7 @@
           "circles": 579,
           "lines": 3345,
           "nodes": 4550,
-          "html": "f9b9c0e1ad647b97",
+          "html": "31e99972726f4ba3",
           "styles": "8076929bb97c3daa"
         },
         "shown": {
@@ -122,7 +122,7 @@
           "circles": 735,
           "lines": 3345,
           "nodes": 4706,
-          "html": "532a52277cced350",
+          "html": "5479b937ec93e1ea",
           "styles": "844526d3867a4a17"
         },
         "alone": {
@@ -137,7 +137,7 @@
           "circles": 513,
           "lines": 3345,
           "nodes": 4484,
-          "html": "98ba8e58b802b933",
+          "html": "7a2c0b015b497bb8",
           "styles": "f896b1e6d285794e"
         },
         "all": {
@@ -152,7 +152,7 @@
           "circles": 735,
           "lines": 3345,
           "nodes": 4706,
-          "html": "532a52277cced350",
+          "html": "5479b937ec93e1ea",
           "styles": "844526d3867a4a17"
         },
         "collapsed": {
@@ -161,7 +161,7 @@
           "circles": 468,
           "lines": 3338,
           "nodes": 4370,
-          "html": "14bccd9ae11c128a",
+          "html": "3ec353d52700bd14",
           "styles": "4a8c98474beb00e9"
         },
         "expanded": {
@@ -176,7 +176,7 @@
           "circles": 735,
           "lines": 3345,
           "nodes": 4706,
-          "html": "532a52277cced350",
+          "html": "5479b937ec93e1ea",
           "styles": "844526d3867a4a17"
         },
         "restored": true
@@ -224,7 +224,7 @@
         "nodes": 1918,
         "bodyNodes": 2042,
         "inlineErrors": 0,
-        "html": "5f581bca867f7ffe",
+        "html": "59865d0e049e9db9",
         "styles": "7aa8affe2257f8df"
       },
       "errors": []
@@ -269,7 +269,7 @@
         "nodes": 924,
         "bodyNodes": 1033,
         "inlineErrors": 0,
-        "html": "374d77812552f791",
+        "html": "308be62ef46ac3d0",
         "styles": "ba99ddf072e7f491"
       },
       "hover": {
@@ -328,7 +328,7 @@
           "circles": 34,
           "lines": 230,
           "nodes": 916,
-          "html": "b850efc884bed012",
+          "html": "7e29416edf66a974",
           "styles": "8b5ef817a56f5781"
         },
         "shown": {
@@ -342,7 +342,7 @@
           "circles": 42,
           "lines": 230,
           "nodes": 924,
-          "html": "361ddb6a2afb4489",
+          "html": "661dc18af686af03",
           "styles": "ba99ddf072e7f491"
         },
         "alone": {
@@ -356,7 +356,7 @@
           "circles": 33,
           "lines": 230,
           "nodes": 915,
-          "html": "636285a30c1254f4",
+          "html": "410bb4db91073055",
           "styles": "55c7e9c8e250b0d2"
         },
         "all": {
@@ -370,7 +370,7 @@
           "circles": 42,
           "lines": 230,
           "nodes": 924,
-          "html": "361ddb6a2afb4489",
+          "html": "661dc18af686af03",
           "styles": "ba99ddf072e7f491"
         },
         "collapsed": {
@@ -379,7 +379,7 @@
           "circles": 23,
           "lines": 224,
           "nodes": 839,
-          "html": "7ecdb038192853f8",
+          "html": "a27580316b298674",
           "styles": "7a3d4d11d8aa2833"
         },
         "expanded": {
@@ -393,7 +393,7 @@
           "circles": 42,
           "lines": 230,
           "nodes": 924,
-          "html": "361ddb6a2afb4489",
+          "html": "661dc18af686af03",
           "styles": "ba99ddf072e7f491"
         },
         "restored": true
@@ -441,7 +441,7 @@
         "nodes": 697,
         "bodyNodes": 821,
         "inlineErrors": 0,
-        "html": "321ac18674f26637",
+        "html": "02d1ace3db57260b",
         "styles": "29592bed1a9b2db2"
       },
       "errors": []
@@ -470,16 +470,16 @@
             "0"
           ]
         ],
-        "svgs": 5,
+        "svgs": 22,
         "circles": 0,
-        "lines": 6,
-        "paths": 10,
+        "lines": 29,
+        "paths": 55,
         "anchors": 0,
-        "nodes": 89,
-        "bodyNodes": 209,
+        "nodes": 259,
+        "bodyNodes": 392,
         "inlineErrors": 0,
-        "html": "07f9a82a7aa76183",
-        "styles": "1352c1e28f97694a"
+        "html": "daaaec4b6df31f40",
+        "styles": "2cfcecd8e435cc36"
       },
       "hover": {
         "landed": {
@@ -490,6 +490,9 @@
         },
         "backed out": {
           "tooltips": 3
+        },
+        "timeline": {
+          "tooltips": 5
         }
       },
       "pin": {
@@ -519,13 +522,119 @@
           "borderTopWidth": "1px",
           "borderTopColor": "rgb(27, 30, 35)",
           "borderTopLeftRadius": "50%",
-          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "transform": "matrix(1, 0, 0, 1, -7, -7)",
           "pointerEvents": "none",
-          "display": "none"
+          "display": "block"
         },
-        "content": "105cb617a50b0e86"
+        "content": "ac46d8388f2fe60a"
       },
-      "legend": null,
+      "legend": {
+        "hidden": {
+          "pressed": [
+            "true",
+            "false",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 29,
+          "nodes": 258,
+          "html": "3a2e3897a663363e",
+          "styles": "d25c1e41890836f4"
+        },
+        "shown": {
+          "pressed": [
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 29,
+          "nodes": 259,
+          "html": "0f2310e0ca6b3147",
+          "styles": "25b5307c343d78b4"
+        },
+        "alone": {
+          "pressed": [
+            "true",
+            "false",
+            "true",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 29,
+          "nodes": 252,
+          "html": "568b29f1b806e1d8",
+          "styles": "9b9316390d57ae7a"
+        },
+        "all": {
+          "pressed": [
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 29,
+          "nodes": 259,
+          "html": "0f2310e0ca6b3147",
+          "styles": "25b5307c343d78b4"
+        },
+        "collapsed": {
+          "pressed": [],
+          "charts": 0,
+          "circles": 0,
+          "lines": 6,
+          "nodes": 94,
+          "html": "e5e7d2e2aa3aa2c0",
+          "styles": "014d491ba726cbd9"
+        },
+        "expanded": {
+          "pressed": [
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 29,
+          "nodes": 259,
+          "html": "0f2310e0ca6b3147",
+          "styles": "25b5307c343d78b4"
+        },
+        "restored": true
+      },
       "zoom": {
         "range": [
           "2026-11-20",
@@ -553,16 +662,16 @@
             "0"
           ]
         ],
-        "svgs": 5,
+        "svgs": 22,
         "circles": 0,
-        "lines": 5,
-        "paths": 10,
+        "lines": 27,
+        "paths": 50,
         "anchors": 0,
-        "nodes": 83,
-        "bodyNodes": 208,
+        "nodes": 238,
+        "bodyNodes": 376,
         "inlineErrors": 0,
-        "html": "36d8e7625feb63a8",
-        "styles": "1352c1e28f97694a"
+        "html": "702eef08aab08bc1",
+        "styles": "2cfcecd8e435cc36"
       },
       "errors": []
     },
@@ -590,16 +699,16 @@
             "11"
           ]
         ],
-        "svgs": 5,
+        "svgs": 22,
         "circles": 0,
-        "lines": 6,
-        "paths": 10,
+        "lines": 34,
+        "paths": 60,
         "anchors": 0,
-        "nodes": 89,
-        "bodyNodes": 209,
+        "nodes": 274,
+        "bodyNodes": 407,
         "inlineErrors": 0,
-        "html": "d08302c52a78a296",
-        "styles": "1352c1e28f97694a"
+        "html": "cb4269890542b615",
+        "styles": "2cfcecd8e435cc36"
       },
       "hover": {
         "landed": {
@@ -610,6 +719,9 @@
         },
         "backed out": {
           "tooltips": 26
+        },
+        "timeline": {
+          "tooltips": 37
         }
       },
       "pin": {
@@ -639,13 +751,119 @@
           "borderTopWidth": "1px",
           "borderTopColor": "rgb(27, 30, 35)",
           "borderTopLeftRadius": "50%",
-          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "transform": "matrix(1, 0, 0, 1, -7, -7)",
           "pointerEvents": "none",
-          "display": "none"
+          "display": "block"
         },
-        "content": "dd1681f646b355ba"
+        "content": "21be374c99b6d70c"
       },
-      "legend": null,
+      "legend": {
+        "hidden": {
+          "pressed": [
+            "true",
+            "false",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 34,
+          "nodes": 273,
+          "html": "78ced70884c9d761",
+          "styles": "d25c1e41890836f4"
+        },
+        "shown": {
+          "pressed": [
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 34,
+          "nodes": 274,
+          "html": "9c4b37743ca7259b",
+          "styles": "25b5307c343d78b4"
+        },
+        "alone": {
+          "pressed": [
+            "true",
+            "false",
+            "true",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 34,
+          "nodes": 267,
+          "html": "774319269146cf55",
+          "styles": "9b9316390d57ae7a"
+        },
+        "all": {
+          "pressed": [
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 34,
+          "nodes": 274,
+          "html": "9c4b37743ca7259b",
+          "styles": "25b5307c343d78b4"
+        },
+        "collapsed": {
+          "pressed": [],
+          "charts": 0,
+          "circles": 0,
+          "lines": 6,
+          "nodes": 94,
+          "html": "c8f97ba95f78579d",
+          "styles": "014d491ba726cbd9"
+        },
+        "expanded": {
+          "pressed": [
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 34,
+          "nodes": 274,
+          "html": "9c4b37743ca7259b",
+          "styles": "25b5307c343d78b4"
+        },
+        "restored": true
+      },
       "zoom": {
         "range": [
           "2026-09-06",
@@ -673,16 +891,703 @@
             "2"
           ]
         ],
-        "svgs": 5,
+        "svgs": 22,
         "circles": 0,
-        "lines": 5,
-        "paths": 10,
+        "lines": 32,
+        "paths": 57,
         "anchors": 0,
-        "nodes": 83,
-        "bodyNodes": 208,
+        "nodes": 256,
+        "bodyNodes": 394,
         "inlineErrors": 0,
-        "html": "0f61c31eb69c4caf",
-        "styles": "1352c1e28f97694a"
+        "html": "b576fc3978ea585a",
+        "styles": "2cfcecd8e435cc36"
+      },
+      "errors": []
+    },
+    "ship-to-nightly, 30 days": {
+      "load": {
+        "tiles": [
+          [
+            "Revisions landed",
+            "7,701"
+          ],
+          [
+            "Merges to main",
+            "113"
+          ],
+          [
+            "Autoland tree closed",
+            "9.5d"
+          ],
+          [
+            "Revisions backed out",
+            "6.9%"
+          ],
+          [
+            "Backed out after a Nightly had published them",
+            "8"
+          ]
+        ],
+        "svgs": 22,
+        "circles": 0,
+        "lines": 31,
+        "paths": 55,
+        "anchors": 0,
+        "nodes": 261,
+        "bodyNodes": 394,
+        "inlineErrors": 0,
+        "html": "7e56c0aa7a2482d4",
+        "styles": "2cfcecd8e435cc36"
+      },
+      "hover": {
+        "landed": {
+          "tooltips": 10
+        },
+        "autoland closed": {
+          "tooltips": 10
+        },
+        "backed out": {
+          "tooltips": 10
+        },
+        "timeline": {
+          "tooltips": 18
+        }
+      },
+      "pin": {
+        "found": true,
+        "stays": true,
+        "releasedByEscape": true,
+        "releasedByClick": true,
+        "tooltip": {
+          "position": "fixed",
+          "zIndex": "1000",
+          "maxWidth": "520px",
+          "paddingTop": "8px",
+          "paddingLeft": "12px",
+          "borderTopLeftRadius": "4px",
+          "backgroundColor": "rgb(42, 42, 42)",
+          "color": "rgb(255, 255, 255)",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "22.1px",
+          "display": "block"
+        },
+        "ring": {
+          "position": "fixed",
+          "zIndex": "999",
+          "width": "12px",
+          "height": "12px",
+          "borderTopWidth": "1px",
+          "borderTopColor": "rgb(27, 30, 35)",
+          "borderTopLeftRadius": "50%",
+          "transform": "matrix(1, 0, 0, 1, -7, -7)",
+          "pointerEvents": "none",
+          "display": "block"
+        },
+        "content": "c45d63f60f5139bd"
+      },
+      "legend": {
+        "hidden": {
+          "pressed": [
+            "true",
+            "false",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 31,
+          "nodes": 260,
+          "html": "edaaba1b5b580d99",
+          "styles": "d25c1e41890836f4"
+        },
+        "shown": {
+          "pressed": [
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 31,
+          "nodes": 261,
+          "html": "12f794c379f984fd",
+          "styles": "25b5307c343d78b4"
+        },
+        "alone": {
+          "pressed": [
+            "true",
+            "false",
+            "true",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 31,
+          "nodes": 254,
+          "html": "2455f84a5f3fa1a3",
+          "styles": "9b9316390d57ae7a"
+        },
+        "all": {
+          "pressed": [
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 31,
+          "nodes": 261,
+          "html": "12f794c379f984fd",
+          "styles": "25b5307c343d78b4"
+        },
+        "collapsed": {
+          "pressed": [],
+          "charts": 0,
+          "circles": 0,
+          "lines": 6,
+          "nodes": 94,
+          "html": "3270caff5c6d48be",
+          "styles": "014d491ba726cbd9"
+        },
+        "expanded": {
+          "pressed": [
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 31,
+          "nodes": 261,
+          "html": "12f794c379f984fd",
+          "styles": "25b5307c343d78b4"
+        },
+        "restored": true
+      },
+      "zoom": {
+        "range": [
+          "2026-10-30",
+          "2026-11-07"
+        ],
+        "tiles": [
+          [
+            "Revisions landed",
+            "2,123"
+          ],
+          [
+            "Merges to main",
+            "34"
+          ],
+          [
+            "Autoland tree closed",
+            "2.5d"
+          ],
+          [
+            "Revisions backed out",
+            "7.3%"
+          ],
+          [
+            "Backed out after a Nightly had published them",
+            "6"
+          ]
+        ],
+        "svgs": 22,
+        "circles": 0,
+        "lines": 26,
+        "paths": 52,
+        "anchors": 0,
+        "nodes": 240,
+        "bodyNodes": 378,
+        "inlineErrors": 0,
+        "html": "cb8c2f98bef381f5",
+        "styles": "2cfcecd8e435cc36"
+      },
+      "errors": []
+    },
+    "ship-to-nightly, a revision by its D number": {
+      "load": {
+        "tiles": [
+          [
+            "Revisions landed",
+            "1,752"
+          ],
+          [
+            "Merges to main",
+            "25"
+          ],
+          [
+            "Autoland tree closed",
+            "2.3d"
+          ],
+          [
+            "Revisions backed out",
+            "5.7%"
+          ],
+          [
+            "Backed out after a Nightly had published them",
+            "1"
+          ]
+        ],
+        "svgs": 22,
+        "circles": 0,
+        "lines": 26,
+        "paths": 55,
+        "anchors": 0,
+        "nodes": 246,
+        "bodyNodes": 414,
+        "inlineErrors": 0,
+        "html": "66b1c787eb24a250",
+        "styles": "2cfcecd8e435cc36"
+      },
+      "hover": {
+        "landed": {
+          "tooltips": 3
+        },
+        "autoland closed": {
+          "tooltips": 3
+        },
+        "backed out": {
+          "tooltips": 3
+        },
+        "timeline": {
+          "tooltips": 6
+        }
+      },
+      "pin": {
+        "found": true,
+        "stays": true,
+        "releasedByEscape": true,
+        "releasedByClick": true,
+        "tooltip": {
+          "position": "fixed",
+          "zIndex": "1000",
+          "maxWidth": "520px",
+          "paddingTop": "8px",
+          "paddingLeft": "12px",
+          "borderTopLeftRadius": "4px",
+          "backgroundColor": "rgb(42, 42, 42)",
+          "color": "rgb(255, 255, 255)",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "22.1px",
+          "display": "block"
+        },
+        "ring": {
+          "position": "fixed",
+          "zIndex": "999",
+          "width": "12px",
+          "height": "12px",
+          "borderTopWidth": "1px",
+          "borderTopColor": "rgb(27, 30, 35)",
+          "borderTopLeftRadius": "50%",
+          "transform": "matrix(1, 0, 0, 1, -7, -7)",
+          "pointerEvents": "none",
+          "display": "block"
+        },
+        "content": "c939e04f52817b9a"
+      },
+      "legend": {
+        "hidden": {
+          "pressed": [
+            "true",
+            "false",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 26,
+          "nodes": 245,
+          "html": "4d79398e09bf35e7",
+          "styles": "d25c1e41890836f4"
+        },
+        "shown": {
+          "pressed": [
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 26,
+          "nodes": 246,
+          "html": "ed7e9d1803e08b4d",
+          "styles": "25b5307c343d78b4"
+        },
+        "alone": {
+          "pressed": [
+            "true",
+            "false",
+            "true",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 26,
+          "nodes": 239,
+          "html": "a632aac146d77c8c",
+          "styles": "9b9316390d57ae7a"
+        },
+        "all": {
+          "pressed": [
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 26,
+          "nodes": 246,
+          "html": "ed7e9d1803e08b4d",
+          "styles": "25b5307c343d78b4"
+        },
+        "collapsed": {
+          "pressed": [],
+          "charts": 0,
+          "circles": 0,
+          "lines": 5,
+          "nodes": 88,
+          "html": "8cd38f902eb30474",
+          "styles": "014d491ba726cbd9"
+        },
+        "expanded": {
+          "pressed": [
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 26,
+          "nodes": 246,
+          "html": "ed7e9d1803e08b4d",
+          "styles": "25b5307c343d78b4"
+        },
+        "restored": true
+      },
+      "zoom": {
+        "range": [
+          "2026-10-05",
+          "2026-10-07"
+        ],
+        "tiles": [
+          [
+            "Revisions landed",
+            "992"
+          ],
+          [
+            "Merges to main",
+            "14"
+          ],
+          [
+            "Autoland tree closed",
+            "1.0d"
+          ],
+          [
+            "Revisions backed out",
+            "5.2%"
+          ],
+          [
+            "Backed out after a Nightly had published them",
+            "1"
+          ]
+        ],
+        "svgs": 22,
+        "circles": 0,
+        "lines": 24,
+        "paths": 48,
+        "anchors": 0,
+        "nodes": 230,
+        "bodyNodes": 403,
+        "inlineErrors": 0,
+        "html": "79a048de7eb32194",
+        "styles": "2cfcecd8e435cc36"
+      },
+      "errors": []
+    },
+    "ship-to-nightly, a search that matches many revisions": {
+      "load": {
+        "tiles": [
+          [
+            "Revisions landed",
+            "1,574"
+          ],
+          [
+            "Merges to main",
+            "23"
+          ],
+          [
+            "Autoland tree closed",
+            "1.9d"
+          ],
+          [
+            "Revisions backed out",
+            "5.7%"
+          ],
+          [
+            "Backed out after a Nightly had published them",
+            "0"
+          ]
+        ],
+        "svgs": 22,
+        "circles": 0,
+        "lines": 29,
+        "paths": 66,
+        "anchors": 0,
+        "nodes": 272,
+        "bodyNodes": 405,
+        "inlineErrors": 0,
+        "html": "b6ecec858b513dea",
+        "styles": "2cfcecd8e435cc36"
+      },
+      "hover": {
+        "landed": {
+          "tooltips": 3
+        },
+        "autoland closed": {
+          "tooltips": 3
+        },
+        "backed out": {
+          "tooltips": 3
+        },
+        "timeline": {
+          "tooltips": 5
+        }
+      },
+      "pin": {
+        "found": true,
+        "stays": true,
+        "releasedByEscape": true,
+        "releasedByClick": true,
+        "tooltip": {
+          "position": "fixed",
+          "zIndex": "1000",
+          "maxWidth": "520px",
+          "paddingTop": "8px",
+          "paddingLeft": "12px",
+          "borderTopLeftRadius": "4px",
+          "backgroundColor": "rgb(42, 42, 42)",
+          "color": "rgb(255, 255, 255)",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "22.1px",
+          "display": "block"
+        },
+        "ring": {
+          "position": "fixed",
+          "zIndex": "999",
+          "width": "12px",
+          "height": "12px",
+          "borderTopWidth": "1px",
+          "borderTopColor": "rgb(27, 30, 35)",
+          "borderTopLeftRadius": "50%",
+          "transform": "matrix(1, 0, 0, 1, -7, -7)",
+          "pointerEvents": "none",
+          "display": "block"
+        },
+        "content": "ac46d8388f2fe60a"
+      },
+      "legend": {
+        "hidden": {
+          "pressed": [
+            "true",
+            "false",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 29,
+          "nodes": 270,
+          "html": "d479c53caac133c4",
+          "styles": "d25c1e41890836f4"
+        },
+        "shown": {
+          "pressed": [
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 29,
+          "nodes": 272,
+          "html": "50ef802a8b5bb00b",
+          "styles": "25b5307c343d78b4"
+        },
+        "alone": {
+          "pressed": [
+            "true",
+            "false",
+            "true",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 29,
+          "nodes": 258,
+          "html": "d88d6b6781083119",
+          "styles": "9b9316390d57ae7a"
+        },
+        "all": {
+          "pressed": [
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 29,
+          "nodes": 272,
+          "html": "50ef802a8b5bb00b",
+          "styles": "25b5307c343d78b4"
+        },
+        "collapsed": {
+          "pressed": [],
+          "charts": 0,
+          "circles": 0,
+          "lines": 6,
+          "nodes": 94,
+          "html": "e5e7d2e2aa3aa2c0",
+          "styles": "014d491ba726cbd9"
+        },
+        "expanded": {
+          "pressed": [
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "charts": 1,
+          "circles": 0,
+          "lines": 29,
+          "nodes": 272,
+          "html": "50ef802a8b5bb00b",
+          "styles": "25b5307c343d78b4"
+        },
+        "restored": true
+      },
+      "zoom": {
+        "range": [
+          "2026-11-20",
+          "2026-11-22"
+        ],
+        "tiles": [
+          [
+            "Revisions landed",
+            "482"
+          ],
+          [
+            "Merges to main",
+            "7"
+          ],
+          [
+            "Autoland tree closed",
+            "0.8d"
+          ],
+          [
+            "Revisions backed out",
+            "3.9%"
+          ],
+          [
+            "Backed out after a Nightly had published them",
+            "0"
+          ]
+        ],
+        "svgs": 22,
+        "circles": 0,
+        "lines": 27,
+        "paths": 57,
+        "anchors": 0,
+        "nodes": 247,
+        "bodyNodes": 385,
+        "inlineErrors": 0,
+        "html": "0a6ef727affca8c5",
+        "styles": "2cfcecd8e435cc36"
       },
       "errors": []
     }

@@ -62,9 +62,16 @@ export function candleChart({
   return plot;
 }
 
-// From the top down, the way the bar reads.
+// From the top down, the way the bar reads. A segment may have a `link`, which makes
+// the link to what it was about from the item, and goes at the end of its line, and a
+// `note`, a line of its own under it for a part of it.
 export const segmentLines = (segments, {durations, subject, format}) =>
   [...segments]
     .reverse()
     .filter(({applies}) => !applies || applies(subject))
-    .map(({key, title, color}) => html`<span><i class="bw-swatch" style="background:${color}"></i>${title}: <b>${format(durations[key] / 3600)}</b></span>`);
+    .flatMap(({key, title, color, link, note}) => {
+      const anchor = link?.(subject);
+      const line = html`<span class=${anchor ? "bw-tt-links" : null}><i class="bw-swatch" style="background:${color}"></i>${title}: <b>${format(durations[key] / 3600)}</b>${anchor ? [" ", anchor] : ""}</span>`;
+      const detail = note?.(subject);
+      return detail ? [line, detail] : [line];
+    });
