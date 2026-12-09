@@ -9,6 +9,7 @@ export const MARGINS = {top: 18, bottom: 22, left: 44, right: 40};
 export const DAY_MS = 86400000;
 export const formatDay = d3.utcFormat("%-d %b");
 export const formatTime = d3.utcFormat("%-d %b %H:%M UTC");
+export const formatWeekday = d3.utcFormat("%a %-d %b");
 
 const TICK_DAYS = [1, 2, 7, 14, 28, 56];
 const TICK_SPACING = 90;
@@ -75,6 +76,18 @@ export const dateAxis = (domain, width) => ({type: "utc", domain, ticks: dateTic
 
 export const eventRule = (domain, hidden, {key, date}) =>
   hidden.has(key) || date < domain[0] || date > domain[1] ? null : Plot.ruleX([date], {stroke: "currentColor", strokeOpacity: 0.5, strokeDasharray: "2 3"});
+
+// Time after a cut-off is still filling in, so it is shaded, and the cut-off is named where it starts.
+export function cutoffMarks(domain, {date, label, y, dy}) {
+  if (date > domain[1]) return [];
+  const before = date < domain[0];
+  const from = before ? domain[0] : date;
+  return [
+    Plot.rectX([{from, to: domain[1]}], {x1: "from", x2: "to", fill: "currentColor", fillOpacity: 0.08}),
+    before ? null : Plot.ruleX([date], {stroke: "currentColor", strokeOpacity: 0.5, strokeDasharray: "2 3"}),
+    Plot.text([{at: from, y, text: `${label} ${formatTime(date)}`}], {x: "at", y: "y", text: "text", dy, dx: before ? 4 : -4, textAnchor: before ? "start" : "end", fontSize: 10, fillOpacity: 0.7})
+  ];
+}
 
 export function chartBox(content, height, {left = MARGINS.left, right = MARGINS.right, top = MARGINS.top, bottom = MARGINS.bottom, daily = false} = {}) {
   ensureStyles();

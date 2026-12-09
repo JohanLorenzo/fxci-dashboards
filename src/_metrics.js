@@ -3,7 +3,7 @@
 import * as d3 from "npm:d3";
 import * as Plot from "npm:@observablehq/plot";
 import {html} from "npm:htl";
-import {chartBox, DAY_MS, formatDay} from "./_time-charts.js";
+import {chartBox, cutoffMarks, DAY_MS, formatDay} from "./_time-charts.js";
 import {attachPlotHover} from "./_tooltip.js";
 
 const METRIC_HEIGHT = 84;
@@ -53,7 +53,7 @@ function ensureStyles() {
 
 export const countOf = (n, noun, plural = `${noun}s`) => `${n} ${n === 1 ? noun : plural}`;
 
-function metricTile(metric, {items, domain, tileWidth, tooltip, timeOf, noun, eventRules}) {
+function metricTile(metric, {items, domain, tileWidth, tooltip, timeOf, noun, eventRules, cutoffs, dayLabel}) {
   const days = d3.utcDay.range(domain[0], domain[1]);
   const byDay = d3.group(items, (item) => +d3.utcDay.floor(timeOf(item)));
   const perDay = days.map((day) => {
@@ -63,6 +63,7 @@ function metricTile(metric, {items, domain, tileWidth, tooltip, timeOf, noun, ev
   const steps = [...perDay, {day: domain[1], items: [], values: perDay[perDay.length - 1]?.values ?? []}];
   const top = Math.max(d3.max(perDay, (entry) => d3.max(entry.values)) ?? 0, 1e-9) * 1.1;
   const single = metric.series.length === 1;
+  const cutoff = metric.cutoff ? cutoffs[metric.cutoff] : null;
   const plot = Plot.plot({
     width: tileWidth,
     height: METRIC_HEIGHT,
@@ -75,6 +76,7 @@ function metricTile(metric, {items, domain, tileWidth, tooltip, timeOf, noun, ev
     marks: [
       Plot.ruleY([0], {strokeOpacity: 0.3}),
       ...eventRules(domain),
+      ...(cutoff ? cutoffMarks(domain, {...cutoff, y: top, dy: -6}) : []),
       ...metric.series.flatMap(({color}, index) => {
         const options = {x: "day", y: (entry) => entry.values[index], curve: "step-after", defined: (entry) => entry.values[index] != null};
         return [
@@ -97,15 +99,16 @@ function metricTile(metric, {items, domain, tileWidth, tooltip, timeOf, noun, ev
         ? html`<span>${metric.title}: <b>${text}</b></span>`
         : html`<span><i class="bw-swatch" style="background:${series.color}"></i>${series.title}: <b>${text}</b></span>`;
     };
-    const content = html`<span><b>${formatDay(entry.day)}</b></span>
+    const content = html`<span><b>${dayLabel(entry.day)}</b></span>
       ${metric.series.map(line)}
       ${metric.countless ? "" : html`<span class="bw-tt-pool">${countOf(entry.items.length, noun)}</span>`}`;
     if (tooltip.open(event, `${metric.key}:${+entry.day}`, content)) tooltip.hideRing();
   };
   attachPlotHover(tooltip, plot, find, show);
   const totalOf = (series) => {
-    const total = series.value(items);
-    return total == null ? "–" : metric.format(total);
+    const {value, format} = metric.headline ?? {value: (ofItems) => series.value(ofItems), format: metric.format};
+    const total = value(items, days.length);
+    return total == null ? "–" : format(total);
   };
   const values = single
     ? html`<div class="bw-metric-value">${totalOf(metric.series[0])}</div>`
@@ -117,7 +120,7 @@ function metricTile(metric, {items, domain, tileWidth, tooltip, timeOf, noun, ev
   </div>`;
 }
 
-export function metricsRow({items, metrics, domain, width, tooltip, timeOf = (item) => item.time, noun = "item", eventRules = () => []}) {
+export function metricsRow({items, metrics, domain, width, tooltip, timeOf = (item) => item.time, noun = "item", eventRules = () => [], cutoffs = {}, dayLabel = formatDay}) {
   ensureStyles();
   const units = d3.sum(metrics, ({span = 1}) => span);
   const fits = (columns) => Math.floor((width - (columns - 1) * METRIC_GAP) / columns);
@@ -125,7 +128,7 @@ export function metricsRow({items, metrics, domain, width, tooltip, timeOf = (it
   const unitWidth = fits(columns);
   const widthOf = ({span = 1}) => Math.min(span, columns) * unitWidth + (Math.min(span, columns) - 1) * METRIC_GAP;
   return html`<div class="bw-metrics" style="grid-template-columns:repeat(${columns}, ${unitWidth}px)">${metrics.map((metric) => {
-    const tile = metricTile(metric, {items, domain, tileWidth: widthOf(metric), tooltip, timeOf, noun, eventRules});
+    const tile = metricTile(metric, {items, domain, tileWidth: widthOf(metric), tooltip, timeOf, noun, eventRules, cutoffs, dayLabel});
     tile.style.gridColumn = `span ${Math.min(metric.span ?? 1, columns)}`;
     return tile;
   })}</div>`;

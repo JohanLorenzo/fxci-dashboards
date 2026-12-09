@@ -45,7 +45,7 @@
         "paths": 148,
         "anchors": 0,
         "nodes": 4706,
-        "bodyNodes": 4810,
+        "bodyNodes": 4815,
         "inlineErrors": 0,
         "html": "bda12e1bada7b3e1",
         "styles": "7aa8affe2257f8df"
@@ -222,7 +222,7 @@
         "paths": 129,
         "anchors": 0,
         "nodes": 1918,
-        "bodyNodes": 2037,
+        "bodyNodes": 2042,
         "inlineErrors": 0,
         "html": "5f581bca867f7ffe",
         "styles": "7aa8affe2257f8df"
@@ -267,7 +267,7 @@
         "paths": 144,
         "anchors": 0,
         "nodes": 924,
-        "bodyNodes": 1028,
+        "bodyNodes": 1033,
         "inlineErrors": 0,
         "html": "374d77812552f791",
         "styles": "ba99ddf072e7f491"
@@ -439,10 +439,250 @@
         "paths": 107,
         "anchors": 0,
         "nodes": 697,
-        "bodyNodes": 816,
+        "bodyNodes": 821,
         "inlineErrors": 0,
         "html": "321ac18674f26637",
         "styles": "29592bed1a9b2db2"
+      },
+      "errors": []
+    },
+    "ship-to-nightly, the last 7 days": {
+      "load": {
+        "tiles": [
+          [
+            "Revisions landed",
+            "1,574"
+          ],
+          [
+            "Merges to main",
+            "23"
+          ],
+          [
+            "Autoland tree closed",
+            "1.9d"
+          ],
+          [
+            "Revisions backed out",
+            "5.7%"
+          ],
+          [
+            "Backed out after a Nightly had published them",
+            "0"
+          ]
+        ],
+        "svgs": 5,
+        "circles": 0,
+        "lines": 6,
+        "paths": 10,
+        "anchors": 0,
+        "nodes": 89,
+        "bodyNodes": 209,
+        "inlineErrors": 0,
+        "html": "07f9a82a7aa76183",
+        "styles": "1352c1e28f97694a"
+      },
+      "hover": {
+        "landed": {
+          "tooltips": 3
+        },
+        "autoland closed": {
+          "tooltips": 3
+        },
+        "backed out": {
+          "tooltips": 3
+        }
+      },
+      "pin": {
+        "found": true,
+        "stays": true,
+        "releasedByEscape": true,
+        "releasedByClick": true,
+        "tooltip": {
+          "position": "fixed",
+          "zIndex": "1000",
+          "maxWidth": "520px",
+          "paddingTop": "8px",
+          "paddingLeft": "12px",
+          "borderTopLeftRadius": "4px",
+          "backgroundColor": "rgb(42, 42, 42)",
+          "color": "rgb(255, 255, 255)",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "22.1px",
+          "display": "block"
+        },
+        "ring": {
+          "position": "fixed",
+          "zIndex": "999",
+          "width": "12px",
+          "height": "12px",
+          "borderTopWidth": "1px",
+          "borderTopColor": "rgb(27, 30, 35)",
+          "borderTopLeftRadius": "50%",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "pointerEvents": "none",
+          "display": "none"
+        },
+        "content": "105cb617a50b0e86"
+      },
+      "legend": null,
+      "zoom": {
+        "range": [
+          "2026-11-20",
+          "2026-11-22"
+        ],
+        "tiles": [
+          [
+            "Revisions landed",
+            "482"
+          ],
+          [
+            "Merges to main",
+            "7"
+          ],
+          [
+            "Autoland tree closed",
+            "0.8d"
+          ],
+          [
+            "Revisions backed out",
+            "3.9%"
+          ],
+          [
+            "Backed out after a Nightly had published them",
+            "0"
+          ]
+        ],
+        "svgs": 5,
+        "circles": 0,
+        "lines": 5,
+        "paths": 10,
+        "anchors": 0,
+        "nodes": 83,
+        "bodyNodes": 208,
+        "inlineErrors": 0,
+        "html": "36d8e7625feb63a8",
+        "styles": "1352c1e28f97694a"
+      },
+      "errors": []
+    },
+    "ship-to-nightly, the last 90 days": {
+      "load": {
+        "tiles": [
+          [
+            "Revisions landed",
+            "22,485"
+          ],
+          [
+            "Merges to main",
+            "324"
+          ],
+          [
+            "Autoland tree closed",
+            "29.6d"
+          ],
+          [
+            "Revisions backed out",
+            "6.9%"
+          ],
+          [
+            "Backed out after a Nightly had published them",
+            "11"
+          ]
+        ],
+        "svgs": 5,
+        "circles": 0,
+        "lines": 6,
+        "paths": 10,
+        "anchors": 0,
+        "nodes": 89,
+        "bodyNodes": 209,
+        "inlineErrors": 0,
+        "html": "d08302c52a78a296",
+        "styles": "1352c1e28f97694a"
+      },
+      "hover": {
+        "landed": {
+          "tooltips": 26
+        },
+        "autoland closed": {
+          "tooltips": 26
+        },
+        "backed out": {
+          "tooltips": 26
+        }
+      },
+      "pin": {
+        "found": true,
+        "stays": true,
+        "releasedByEscape": true,
+        "releasedByClick": true,
+        "tooltip": {
+          "position": "fixed",
+          "zIndex": "1000",
+          "maxWidth": "520px",
+          "paddingTop": "8px",
+          "paddingLeft": "12px",
+          "borderTopLeftRadius": "4px",
+          "backgroundColor": "rgb(42, 42, 42)",
+          "color": "rgb(255, 255, 255)",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "22.1px",
+          "display": "block"
+        },
+        "ring": {
+          "position": "fixed",
+          "zIndex": "999",
+          "width": "12px",
+          "height": "12px",
+          "borderTopWidth": "1px",
+          "borderTopColor": "rgb(27, 30, 35)",
+          "borderTopLeftRadius": "50%",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "pointerEvents": "none",
+          "display": "none"
+        },
+        "content": "dd1681f646b355ba"
+      },
+      "legend": null,
+      "zoom": {
+        "range": [
+          "2026-09-06",
+          "2026-09-29"
+        ],
+        "tiles": [
+          [
+            "Revisions landed",
+            "5,998"
+          ],
+          [
+            "Merges to main",
+            "86"
+          ],
+          [
+            "Autoland tree closed",
+            "7.9d"
+          ],
+          [
+            "Revisions backed out",
+            "7%"
+          ],
+          [
+            "Backed out after a Nightly had published them",
+            "2"
+          ]
+        ],
+        "svgs": 5,
+        "circles": 0,
+        "lines": 5,
+        "paths": 10,
+        "anchors": 0,
+        "nodes": 83,
+        "bodyNodes": 208,
+        "inlineErrors": 0,
+        "html": "0f61c31eb69c4caf",
+        "styles": "1352c1e28f97694a"
       },
       "errors": []
     }
