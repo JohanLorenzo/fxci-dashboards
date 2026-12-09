@@ -47,7 +47,15 @@ const landings = journeys
     };
   })
   .sort((a, b) => a.time - b.time);
+// The CI of a push is only final once it had time to finish, so the tiles count the pushes that had.
+const ciFinal = (pushedAt) => pushedAt <= marks.treeherderUntil - PUBLISH_HORIZON_S;
 const merges = mergesOf(journeys).map((merge) => ({kind: "merge", time: secondsToDate(merge.merged), ...merge}));
+const autolandPushes = [...new Map(journeys.filter((journey) => journey.autolandRev && journey.pushed !== null).map((journey) => [journey.autolandRev, journey])).values()].map((journey) => ({
+  kind: "push",
+  time: secondsToDate(journey.pushed),
+  ci: journey.autolandCiDone === null ? null : journey.autolandCiDone - journey.pushed,
+  final: ciFinal(journey.pushed)
+}));
 const nightlies = nightliesOf(journeys).map((nightly) => ({kind: "nightly", time: secondsToDate(nightly.started), ...nightly}));
 const nightlyEnds = nightlies.filter(({published}) => published !== null).map((nightly) => ({...nightly, time: secondsToDate(nightly.published), end: true}));
 const closures = closureRows
@@ -103,6 +111,11 @@ const stagePair = (key, color) => [
   {key: "p50", title: "p50", value: percentile("publishCohort", key, 0.5), color: color[0]},
   {key: "p95", title: "p95", value: percentile("publishCohort", key, 0.95), color: color[1]}
 ];
+const ciPercentile = (kind, share) => (items) => hoursOf(quantile(items.filter((item) => item.kind === kind && item.final && item.ci !== null).map((item) => item.ci), share));
+const ciPair = (kind, color) => [
+  {key: "p50", title: "p50", value: ciPercentile(kind, 0.5), color: color[0]},
+  {key: "p95", title: "p95", value: ciPercentile(kind, 0.95), color: color[1]}
+];
 const BLUES = ["#86b4ea", "#2f74d0", "#163f7a"];
 const closedHours = (items) => d3.sum(items.filter((item) => item.kind === "closure"), (item) => item.hours);
 
@@ -130,6 +143,7 @@ const METRICS = [
     series: [{key: "landed", title: "revisions", value: (items) => landingsOf(items).length, color: "#8a4fb5"}]
   },
   {key: "queue", title: "Waiting in the Lando queue", span: 2, countless: true, cutoff: "publish", format: formatWait, series: stagePair("queue", ["#b9b4aa", "#6b665e"])},
+  {key: "ciautoland", title: "CI on autoland", span: 2, countless: true, cutoff: "ci", format: formatWait, series: ciPair("push", ["#e8b07a", "#c46a10"])},
   {key: "merges", title: "Merges to main", countless: true, format: formatCount, series: [{key: "merges", title: "merges", value: (items) => items.filter((item) => item.kind === "merge").length, color: "#5b6abf"}]},
   {
     key: "closed",
@@ -161,8 +175,10 @@ const TOP_LINE = METRICS.filter(({key}) => TOP_LINE_KEYS.includes(key));
 const CHART_BLOCKS = METRICS.filter(({key}) => !TOP_LINE_KEYS.includes(key)).map((metric) => ({chartKey: `metric-${metric.key}`, title: metric.title, metric}));
 
 const publishCutoff = secondsToDate(publishUntil - PUBLISH_HORIZON_S);
+const ciCutoff = secondsToDate(marks.treeherderUntil - PUBLISH_HORIZON_S);
 const CUTOFFS = {
-  publish: {date: publishCutoff, label: "Incomplete after"}
+  publish: {date: publishCutoff, label: "Incomplete after"},
+  ci: {date: ciCutoff, label: "CI incomplete after"}
 };
 const METRICS_TITLE = {chartKey: "chart-metrics", title: "Top line metrics"};
 const E2E_TITLE = {chartKey: "chart-endtoend", title: "From Land to a shipped Nightly"};
@@ -302,6 +318,7 @@ function itemsIn(domain, requester) {
   return [
     ...landings.filter((landing) => inDomain(domain, landing.time) && (!requester || landing.journey.requester === requester)),
     ...merges.filter((merge) => inDomain(domain, merge.time)),
+    ...autolandPushes.filter((push) => inDomain(domain, push.time)),
     ...closures.filter((closure) => inDomain(domain, closure.time))
   ];
 }
