@@ -211,13 +211,24 @@ export async function pin(page, {selector, index, tooltip, ring}) {
   const y = box.y + box.height / 2;
   // A tooltip left by an earlier hover would pass for a hit at the first point.
   await page.waitForFunction((selector) => getComputedStyle(document.querySelector(selector)).display === "none", tooltip);
-  let x = null;
-  for (let step = 0; step < 60 && x === null; step++) {
-    const candidate = box.x + 60 + ((box.width - 120) * step) / 60;
-    await page.mouse.move(candidate, y);
-    if (await isShown(page, tooltip)) x = candidate;
-  }
+  // The scan runs inside the page, one pointer move after another, as hover does. A scan
+  // that waits on the browser between moves would find a different first point on a
+  // slower machine, since the tooltip's hide delay would then run out at other places.
+  const x = await page.evaluate(
+    ({box, y, tooltip}) => {
+      const label = document.querySelector(tooltip);
+      for (let step = 0; step < 60; step++) {
+        const clientX = box.x + 60 + ((box.width - 120) * step) / 60;
+        document.elementFromPoint(clientX, y)?.dispatchEvent(new PointerEvent("pointermove", {clientX, clientY: y, bubbles: true, pointerId: 1, pointerType: "mouse"}));
+        if (getComputedStyle(label).display !== "none") return clientX;
+      }
+      return null;
+    },
+    {box, y, tooltip}
+  );
   if (x === null) return {found: false};
+  await page.mouse.move(x, y);
+  if (!(await isShown(page, tooltip))) return {found: false};
   const look = await shownLook(page, {tooltip, ring});
 
   const away = async () => {
