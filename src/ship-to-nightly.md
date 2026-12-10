@@ -363,14 +363,10 @@ function metricsBlock(metrics, items, width, domain, {titled = true, inset, head
 // Nightly published ends at the line of that Nightly, so it has no mark of its own.
 const MAIN_BACKOUT_COLOR = "#7a1f26";
 const END_KINDS = [
-  {key: "end-backed-out-autoland", kind: "backed out on autoland", title: "was backed out while it was on autoland, a red bar", mark: {symbol: "cross", r: 5, stroke: BACKOUT_COLOR, strokeWidth: 2}},
-  {key: "end-backed-out-main", kind: "backed out on main", title: "was backed out after it was merged to main, a dark red bar", mark: {symbol: "times", r: 5, stroke: MAIN_BACKOUT_COLOR, strokeWidth: 2}},
+  {key: "end-backed-out-autoland", kind: "backed out on autoland", title: "was backed out while it was on autoland", mark: {symbol: "cross", r: 5, stroke: BACKOUT_COLOR, strokeWidth: 2}},
+  {key: "end-backed-out-main", kind: "backed out on main", title: "was backed out after it was merged to main", mark: {symbol: "times", r: 5, stroke: MAIN_BACKOUT_COLOR, strokeWidth: 2}},
   {key: "end-open", kind: "open", title: "still on its way, drawn up to what is recorded", mark: {r: 3, fill: "white", stroke: "currentColor"}}
 ];
-const BACKED_OUT_BARS = {
-  "backed out on autoland": {key: "red-autoland", color: BACKOUT_COLOR},
-  "backed out on main": {key: "red-main", color: MAIN_BACKOUT_COLOR}
-};
 const swatch = ({key, title, color}) => ({key, title, marker: () => LEGEND_MARKERS.swatch(color, 0.8)});
 const CLOSURES_KEY = "closures";
 const NIGHTLY_KEY = "nightly-starts";
@@ -490,7 +486,7 @@ function timelineChart({shown, width, hidden, domain}) {
 
   const run = (key, index, start, end) =>
     end * 1000 <= from || start * 1000 >= to ? [] : [{t: clamp(start), key, y: rowY(index)}, {t: clamp(end), key, y: rowY(index)}, {t: null, key, y: null}];
-  const stagePoints = (list) => list.flatMap(({landing, index}) => landing.bar.spans.filter(({key}) => !hidden.has(key)).flatMap(({key, start, end}) => run(BACKED_OUT_BARS[landing.bar.kind]?.key ?? key, index, start, end)));
+  const stagePoints = (list) => list.flatMap(({landing, index}) => landing.bar.spans.filter(({key}) => !hidden.has(key)).flatMap(({key, start, end}) => run(key, index, start, end)));
   const halo = (list, color) => Plot.line(list.flatMap(({landing, index}) => run("", index, landing.bar.start, landing.bar.end)), {x: "t", y: "y", stroke: color, strokeWidth: barHeight + 4, strokeOpacity: 0.9, strokeLinecap: "butt"});
   const endMarks = (list, opacity) =>
     END_KINDS.filter(({key}) => !hidden.has(key)).map(({kind, mark}) => {
@@ -505,7 +501,6 @@ function timelineChart({shown, width, hidden, domain}) {
     .filter(({key}) => !hidden.has(key))
     .map((mark) => ({...mark, items: MARK_ITEMS.get(mark).filter(({time}) => inDomain(domain, time))}));
   const stageOptions = {x: "t", y: "y", z: "key", stroke: "key", strokeWidth: barHeight, strokeLinecap: "butt"};
-  const paintedColors = [...STAGE_INFO, ...Object.values(BACKED_OUT_BARS)];
 
   const plot = Plot.plot({
     width,
@@ -516,7 +511,7 @@ function timelineChart({shown, width, hidden, domain}) {
     marginRight: MARGINS.right,
     x: dateAxis(domain, width),
     y: {domain: [0, rowCount], grid: true, label: "↑ in flight"},
-    color: {domain: paintedColors.map(({key}) => key), range: paintedColors.map(({color}) => color)},
+    color: {domain: STAGE_INFO.map(({key}) => key), range: STAGE_INFO.map(({color}) => color)},
     marks: [
       Plot.ruleY([0], {strokeOpacity: 0.3}),
       ...cutoffMarks(domain, {...CUTOFFS.publish, y: rowCount, dy: 12}),
