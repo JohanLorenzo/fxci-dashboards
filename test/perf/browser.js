@@ -214,20 +214,23 @@ export async function pin(page, {selector, index, tooltip, ring}) {
   // The scan runs inside the page, one pointer move after another, as hover does. A scan
   // that waits on the browser between moves would find a different first point on a
   // slower machine, since the tooltip's hide delay would then run out at other places.
-  const x = await page.evaluate(
+  const hit = await page.evaluate(
     ({box, y, tooltip}) => {
       const label = document.querySelector(tooltip);
       for (let step = 0; step < 60; step++) {
         const clientX = box.x + 60 + ((box.width - 120) * step) / 60;
-        document.elementFromPoint(clientX, y)?.dispatchEvent(new PointerEvent("pointermove", {clientX, clientY: y, bubbles: true, pointerId: 1, pointerType: "mouse"}));
-        if (getComputedStyle(label).display !== "none") return clientX;
+        const target = document.elementFromPoint(clientX, y);
+        target?.dispatchEvent(new PointerEvent("pointermove", {clientX, clientY: y, bubbles: true, pointerId: 1, pointerType: "mouse"}));
+        if (getComputedStyle(label).display !== "none") return {clientX, step, target: target?.tagName ?? null};
       }
       return null;
     },
     {box, y, tooltip}
   );
-  if (x === null) return {found: false};
+  if (hit === null) return {found: false};
+  const x = hit.clientX;
   await page.mouse.move(x, y);
+  console.log("PIN-DIAG", JSON.stringify({selector, index, box, y, step: hit.step, x, target: hit.target, html: await page.evaluate((tooltip) => document.querySelector(tooltip).innerHTML, tooltip)}));
   if (!(await isShown(page, tooltip))) return {found: false};
   const look = await shownLook(page, {tooltip, ring});
 
